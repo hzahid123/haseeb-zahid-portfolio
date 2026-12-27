@@ -1,0 +1,243 @@
+{
+  "GEO": {
+    "TITLE": "Working Worldwide",
+    "SUBTITLE": "Based in Lahore, building for clients in Pakistan, Gulf and remote worldwide",
+    "HERO_TITLE": "Software Engineer — Stores & Business Web Apps",
+    "HERO_SUBTITLE": "C# / ASP.NET Core / Angular / React / Next.js — you deal directly with me, no agency, no middleman",
+    "IMG_ALT": "Haseeb Zahid portfolio",
+    "KUWAIT_TITLE": "Lahore, Pakistan",
+    "PAKISTAN_TITLE": "Remote Worldwide",
+    "KUWAIT_ADDRESS": {
+      "CENTER_NAME": "Haseeb Zahid",
+      "SERVICE": "E-commerce & Business Web Apps",
+      "TYPES": "Storefront + Admin + SEO + Deploy",
+      "PHONE": "+92 304 4756078",
+      "ADDRESS": "Lahore, Pakistan — working remote worldwide"
+    },
+    "PAKISTAN_ADDRESS": {
+      "CENTER_NAME": "Haseeb Zahid",
+      "SERVICE": "Personal Software Services",
+      "PHONE": "+92 304 4756078",
+      "ADDRESS": "Lahore, Pakistan"
+    },
+    "STATS": {
+      "COUNTRIES": "Countries",
+      "OFFICES": "Base",
+      "SUPPORT": "Support",
+      "CLIENTS": "Projects",
+      "YEARS": "Stack",
+      "UPTIME": "Uptime"
+    }
+  },
+  "HEADER": {
+    "WHAT_WE_DO": "Services",
+    "HOW_WE_DELIVER": "Process",
+    "WHO_WE_ARE": "About",
+    "HOME": "Home",
+    "LETS_TALK": "Let's Talk",
+    "FAQ": "Frequently Asked Questions",
+    "CHECK": "Check"
+  },
+  "SERVICES": {
+    "TITLE": "My Services",
+    "SHIP_UPHOLSTERY": "E-commerce Stores",
+    "CAR_UPHOLSTERY": "Business Web Apps & APIs",
+    "FURNITURE_UPHOLSTERY": "Mock Interviews — MockLab",
+    "GENERAL_UPHOLSTERY": "WordPress Rescue & Care"
+  },
+  "APPS": {
+    "BLOGS": "Blogs",
+    "SERVICES": "Services"
+  },
+  "ABOUT": {
+    "ABOUT_US": "About Me",
+    "GEOGRAPHY": "Services",
+    "GALLERY": "Projects",
+    "CONTACT_US": "Contact",
+    "MOCKLAB": "MockLab"
+  },
+  "CONTACT": {
+    "CONTACT_US": "Contact Me",
+    "LETS_TALK": "Let's Talk",
+    "HAVE_PROJECT": "Have A Project To Discuss?",
+    "WE_ARE_READY": "I Am Ready",
+    "COMMITMENT": "Tell me what you need — store, web app, WordPress rescue or a mock interview. You deal directly with me.",
+    "CONNECTION_DETAILS": "Message me on WhatsApp or email and I will reply personally.",
+    "NAME": "Name",
+    "NAME_PLACEHOLDER": "",
+    "COMPANY": "Company",
+    "COMPANY_PLACEHOLDER": "",
+    "EMAIL": "Email",
+    "EMAIL_PLACEHOLDER": "",
+    "REGION": "Region",
+    "PHONE": "Phone No",
+    "PHONE_PLACEHOLDER": "",
+    "BUDGET": "Budget",
+    "SERVICES_NEEDED": "Services you're looking for*",
+    "PROJECT_DETAILS": "Project Details",
+    "SEND": "Send",
+    "SUCCESS_MESSAGE": "Thank you! Your message has been sent.",
+    "ERROR_MESSAGE": "Oops! Something went wrong. Please try later."
+  },
+  "SERVICES_contactform": {
+    "REMOTE_IT": "Remote IT Resources",
+    "CUSTOM_SOFTWARE": "Custom Software Development",
+    "WEB_DEV": "Web Development",
+    "MOBILE_APP": "Mobile App Development",
+    "AR_VR": "AR/VR",
+    "GAMING": "Gaming",
+    "CYBER_SECURITY": "Cyber Security",
+    "OTHER": "Other IT Services"
+  },
+  "FAQ": {
+    "TITLE": "Frequently Asked Questions",
+    "SUBTITLE": "How working with me works — services, process, payment and mock interviews",
+    "QUESTIONS": {
+      "Q1": {
+        "TITLE": "What services do you offer?",
+        "CONTENT": "Complete e-commerce stores (storefront + admin + database + COD/shipping + SEO + deploy), business web apps and APIs in ASP.NET Core/Angular/React/Next.js, WordPress rescue/migration, Daraz seller support, monthly care, and mock interviews through MockLab."
+      },
+      "Q2": {
+        "TITLE": "Are you an agency?",
+        "CONTENT": "No. I am Haseeb Zahid, a software engineer (BSCS, UET Lahore). You deal directly with me — no agency, no middleman, no hand-offs."
+      },
+      "Q3": {
+        "TITLE": "How does a project start?",
+        "CONTENT": "Preview-first: I show you a working preview, you approve, then I deploy. Daily done/remaining reports while I build."
+      },
+      "Q4": {
+        "TITLE": "How do payments work?",
+        "CONTENT": "Typically 40/40/20 — start, preview approval, launch. Mock interviews are PKR 2,000 per session including written feedback."
+      },
+      "Q5": {
+        "TITLE": "What is MockLab?",
+        "CONTENT": "My mock interview service for fresh graduates and job switchers: Frontend, Backend, DSA, OOP, Database and Behavioral tracks, a real interview session, written feedback and a roadmap. Book at mocklab-haseeb.vercel.app or on WhatsApp."
+      }
+    }
+  },
+  "FOOTER": {
+    "COMPANY_NAME": "Haseeb Zahid",
+    "ADDRESS": {
+      "LINE1": "Haseeb Zahid — Software Engineer",
+      "LINE2": "Lahore, Pakistan · Working remote worldwide"
+    },
+    "PHONE1": "Phone / WhatsApp: +92 304 4756078",
+    "PHONE2": "Email: haseebzahid908@gmail.com",
+    "SERVICES": {
+      "TITLE": "Services",
+      "SHIP_UPHOLSTERY": "E-commerce Stores",
+      "CAR_UPHOLSTERY": "Business Web Apps",
+      "FURNITURE_UPHOLSTERY": "Mock Interviews",
+      "GENERAL_UPHOLSTERY": "WordPress Rescue"
+    },
+    "COMPANY": {
+      "TITLE": "Explore",
+      "PRODUCT": "Projects",
+      "GEOGRAPHIES": "Services",
+      "ABOUT_US": "About Me",
+      "GALLERY": "Projects"
+    },
+    "LOCATION": {
+      "TITLE": "Location",
+      "KUWAIT": "Lahore · Remote Worldwide"
+    },
+    "COPYRIGHT": "Haseeb Zahid | All Rights Reserved"
+  },
+  "SERVICES_footer": {
+    "WEB_DEV": "Web Development",
+    "MOBILE_APP": "Mobile App Development",
+    "CUSTOM_SOFTWARE": "Custom Software Development",
+    "UI_UX": "UX/UI Design",
+    "ECOMMERCE": "E-commerce Solutions",
+    "AUTOMATION": "Automation & Apps"
+  },
+  "LANDING": {
+    "BANNER": {
+      "SUBTITLE": "Software Engineer · BSCS UET Lahore · No agency, deal directly with me",
+      "TITLE_PART1": "I Build",
+      "TITLE_PART2": "Stores & Web Apps",
+      "TITLE_PART3": "That Sell",
+      "DESCRIPTION": "I am {{company}} — I build complete e-commerce stores and business web apps: storefront, admin, database, payments/COD, SEO and deploy. Live proof: Bloom Baby (bloombaby.space), AI Signal and MockLab.",
+      "BUTTON": "Let's Talk on WhatsApp"
+    },
+    "TRUSTED_BY": "Trusted by",
+    "COMPANIES": "50+ shipping companies & yacht owners across Kuwait & Gulf",
+    "SECTION_TITLE": "Complete Marine Upholstery Solutions with Over 15 Years of Experience in Kuwait",
+    "SERVICES": "Specialized Upholstery Services",
+    "SERVICESpara": "We design, craft, and install custom upholstery solutions tailored to your vessel's specific needs.",
+    "VIEW_MORE_SERVICES": "View More Services",
+    "VIEW_LESS_SERVICES": "View Less Services",
+    "DEMOS_BLOGS": "Portfolio & Project Gallery",
+    "DEMOS_BLOGSpara": "Explore our outstanding work in ship, yacht, and boat upholstery projects",
+    "VIEW_MORE_DEMOS": "View More Projects",
+    "VIEW_LESS_DEMOS": "View Less Projects",
+    "VIEW_MORE_feature": "View More Features",
+    "VIEW_LESS_feature": "View Less Features",
+    "LIVE_PREVIEW": "Work Preview",
+    "DEMO_SLIDER": "Expertise & Craftsmanship",
+    "DEMO_SLIDERdis": "Equipped with the finest materials and tools, we deliver high-quality upholstery solutions designed to withstand harsh marine environments",
+    "TESTIMONIALS_TITLE": "Don't just take our word for it - See what ship and yacht owners are saying",
+    "FEATURES_SUBTITLE": "SERVICES — HEAVY, END TO END",
+    "FEATURES_TITLE": "Everything I Can Build For You",
+    "DEMOS": {
+      "SHIP_UPHOLSTERY": "E-commerce Stores",
+      "CAR_UPHOLSTERY": "Business Web Apps & APIs",
+      "FURNITURE_UPHOLSTERY": "MockLab — Mock Interviews",
+      "GENERAL_UPHOLSTERY": "WordPress Rescue & Migration"
+    },
+    "APP_DEMOS": {
+      "SHIP_UPHOLSTERY": "E-commerce Stores",
+      "CAR_UPHOLSTERY": "Business Web Apps & APIs",
+      "FURNITURE_UPHOLSTERY": "MockLab — Mock Interviews",
+      "GENERAL_UPHOLSTERY": "WordPress Rescue & Migration"
+    },
+    "TESTIMONIALS": {
+      "YACHT_OWNER": "Private Yacht Owner",
+      "SHIPPING_COMPANY": "Kuwaiti Shipping Company",
+      "MARINA_MANAGER": "Marina Manager",
+      "TESTIMONIAL_1": "The work was exceptional! The quality of upholstery and finishes exceeded my expectations. The materials used are high-quality and resistant to salt water.",
+      "TESTIMONIAL_2": "The entire fleet was renovated with excellent quality and on time. The team is professional and the after-sales service is outstanding.",
+      "TESTIMONIAL_3": "High expertise and craftsmanship in dealing with luxury yachts. Attention to detail and quality is unmatched in Kuwait."
+    },
+    "FEATURES": {
+      "WATERPROOF_MATERIALS": "E-commerce Store + Admin",
+      "WATERPROOF_MATERIALS_DESC": "Storefront, admin panel, products, orders, coupons, reviews, order tracking — one complete system.",
+      "CUSTOM_DESIGN": "ASP.NET Core APIs",
+      "CUSTOM_DESIGN_DESC": "C# / ASP.NET Core / EF Core / SQL Server backends, REST & GraphQL APIs, Docker, Azure.",
+      "MARINE_EXPERTISE": "Angular / React / Next.js",
+      "MARINE_EXPERTISE_DESC": "Fast, SEO-ready frontends in Angular, React, TypeScript and Next.js.",
+      "QUALITY_GUARANTEE": "COD, Shipping & WhatsApp Orders",
+      "QUALITY_GUARANTEE_DESC": "Cash on delivery, shipping rules, free-shipping thresholds and WhatsApp order notifications.",
+      "UV_RESISTANT": "SEO & Speed",
+      "UV_RESISTANT_DESC": "Titles, meta, sitemap, redirects and performance — built to rank, not just to look good.",
+      "QUICK_DELIVERY": "WordPress Rescue",
+      "QUICK_DELIVERY_DESC": "Broken, slow or hacked WordPress? Fix it, speed it up, or migrate it to a modern stack.",
+      "ON_SITE_SERVICE": "Mock Interviews — MockLab",
+      "ON_SITE_SERVICE_DESC": "Real mock interviews with written feedback and roadmap. PKR 2,000/session.",
+      "MAINTENANCE_SUPPORT": "Daraz Seller Support",
+      "MAINTENANCE_SUPPORT_DESC": "Listing SEO, pricing checks and store setup for Daraz Pakistan sellers.",
+      "FIRE_RESISTANT": "Preview-First Process",
+      "FIRE_RESISTANT_DESC": "You see a working preview and approve before anything goes live.",
+      "COLOR_MATCHING": "Daily Reports",
+      "COLOR_MATCHING_DESC": "Done / remaining updates every day while your project is being built.",
+      "EMERGENCY_REPAIR": "Monthly Care",
+      "EMERGENCY_REPAIR_DESC": "Updates, backups, small changes and support after launch.",
+      "COMPETITIVE_PRICING": "Direct Deal, No Agency",
+      "COMPETITIVE_PRICING_DESC": "You talk to the developer building your product — me, Haseeb Zahid.",
+      "CONSULTATION_SERVICE": "Deployment & Domains",
+      "CONSULTATION_SERVICE_DESC": "Vercel/Cloudflare/Hostinger deploys, DNS, SSL and production databases handled for you.",
+      "INSTALLATION_SERVICE": "Training & Handover",
+      "INSTALLATION_SERVICE_DESC": "I show you how to run your admin, add products and handle orders yourself."
+    }
+  },
+  "LEADERSHIP": {
+    "OUR": "Our",
+    "TITLE": "Leadership",
+    "ABBAS_NAME": "Muhammad Abbas",
+    "ZAHID_NAME": "Hafiz Zahid Nazir",
+    "TARIQ_NAME": "Tariq Butt",
+    "FOUNDER": "Founder",
+    "MANAGER1": "Manager",
+    "MANAGER2": "Manager"
+  }
+}
