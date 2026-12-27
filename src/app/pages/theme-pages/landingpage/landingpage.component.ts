@@ -10,7 +10,6 @@ import {   AfterViewInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import Swiper from 'swiper';
 import { register } from 'swiper/element/bundle';
-import { RouterModule } from '@angular/router';
 
 register();
 interface demos {
@@ -19,10 +18,20 @@ interface demos {
   name?: string;
   nameKey?: string;
   link: string;
-  translatedName?: string;
-  category?: string;
+  translatedName?: string; // Add this
 }
 
+interface testimonials {
+  id: number;
+  imgSrc: string;
+  name: string;
+  subtext?: string;
+  subtextKey?: string;
+  message?: string;
+  messageKey?: string;
+  translatedSubtext?: string; // Add this
+  translatedMessage?: string; // Add this
+}
 
 interface features {
   id: number;
@@ -31,37 +40,34 @@ interface features {
   titleKey?: string;
   subtext?: string;
   subtextKey?: string;
-  translatedTitle?: string;
-  translatedSubtext?: string;
+  translatedTitle?: string; // Add this
+  translatedSubtext?: string; // Add this
 }
-
 @Component({
   selector: 'app-landingpage',
-  imports: [MaterialModule, TablerIconsModule, TranslateModule , RouterModule],
+  imports: [MaterialModule, TablerIconsModule, TranslateModule],
   templateUrl: './landingpage.component.html',
-  styleUrls: ['./landingpage.component.scss']
-
 })
 export class AppLandingpageComponent implements OnInit, AfterViewInit  {
-  private testimonialsSwiper: Swiper | undefined;
+    private testimonialsSwiper: Swiper | undefined;
 
   @Input() showToggle = true;
   @Output() toggleMobileNav = new EventEmitter<void>();
   @Output() toggleMobileFilterNav = new EventEmitter<void>();
   @Output() toggleCollapsed = new EventEmitter<void>();
-  showAllServices = false;
+   showAllServices = false;
   showAllDemos = false;
-  initialServiceCount = 4;
-  initialDemoCount = 4;
-  showAllFeatures = false;
-  initialFeatureCount = 4;
+  
+showAllFeatures = false;
+initialFeatureCount = 4;
   options = this.settings.getOptions();
   isRTL = false;
 
   constructor(
     private settings: CoreService,
     private scroller: ViewportScroller,
-    private scrollService: ScrollService,
+        private scrollService: ScrollService,
+
     private translate: TranslateService
   ) {}
 
@@ -70,30 +76,114 @@ export class AppLandingpageComponent implements OnInit, AfterViewInit  {
     this.translate.onLangChange.subscribe(() => {
       this.translateAll();
     });
-  }
+        this.initTestimonialsSwiper();
+        
 
-  goToContact() {
+  }
+     goToContact() {
     this.scrollService.scrollTo('contact-section');
   }
 
-  ngAfterViewInit() {
-    this.forceVideoPlay();
-  }
-  
- forceVideoPlay() {
+forceVideoPlay() {
   const video = document.querySelector('.video-background') as HTMLVideoElement;
   if (video) {
-    video.muted = true; // Ensure muted before attempting to play
-    const playPromise = video.play();
-
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Already muted, so try again
-        video.play();
-      });
-    }
+    // For iOS and some mobile browsers
+    video.play().catch(error => {
+      // Fallback for browsers that don't allow autoplay
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          video.muted = true;
+          video.play();
+        });
+      }
+    });
   }
 }
+toWebp(path: string | null | undefined): string | null {
+  if (!path) return null;
+
+  // Replace supported formats with .webp
+  return path.match(/\.(png|jpe?g|gif)$/i)
+    ? path.replace(/\.(png|jpe?g|gif)$/i, '.webp')
+    : path;
+}
+  private initTestimonialsSwiper() {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setTimeout(() => {
+        this.testimonialsSwiper = new Swiper('.testimonialsSwiper', {
+          slidesPerView: 1,
+          spaceBetween: 20,
+          centeredSlides: true,
+          loop: true,
+          autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+          },
+          pagination: {
+            el: '.testimonialsSwiper .swiper-pagination',
+            clickable: true,
+          },
+          breakpoints: {
+            480: {
+              slidesPerView: 1.2
+            }
+          }
+        });
+      }, 100);
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+// Update initialServiceCount and initialDemoCount
+initialServiceCount = 4;
+initialDemoCount = 4;
+
+get visibleServiceCount() {
+  if (window.innerWidth <= 767.98) {
+    return this.showAllServices ? this.translatedDemos.length : 2; // Mobile: 2
+  }
+  return this.showAllServices ? this.translatedDemos.length : 4; // Desktop: 4
+}
+
+get visibleDemoCount() {
+  if (window.innerWidth <= 767.98) {
+    return this.showAllDemos ? this.translatedAppDemos.length : 2; // Mobile: 2
+  }
+  return this.showAllDemos ? this.translatedAppDemos.length : 4; // Desktop: 4
+}
+  get visibleFeatureCount() {
+  if (window.innerWidth <= 767) {
+    return this.showAllFeatures ? this.translatedFeatures.length : 1;
+  }
+  return this.showAllFeatures ? this.translatedFeatures.length : this.initialFeatureCount;
+}
+
+
+
+
+ngAfterViewInit() {
+  this.forceVideoPlay();
+  this.initTestimonialsSwiper();
+}
+
 
 
 
@@ -101,35 +191,10 @@ export class AppLandingpageComponent implements OnInit, AfterViewInit  {
     this.scroller.scrollToAnchor('demos');
   }
 
-  get visibleDemoCount() {
-  // Always show all demos or based on showAllDemos flag
-  // Remove the mobile restriction that was showing only 1 item
-  return this.showAllDemos ? this.translatedAppDemos.length : this.initialDemoCount;
-}
 
-get visibleServiceCount() {
-  // Always show all services or based on showAllServices flag  
-  return this.showAllServices ? this.translatedDemos.length : this.initialServiceCount;
+toggleFeatures() {
+  this.showAllFeatures = !this.showAllFeatures;
 }
-
-get visibleFeatureCount() {
-  // Always show all features or based on showAllFeatures flag
-  return this.showAllFeatures ? this.translatedFeatures.length : this.initialFeatureCount;
-}
-
-// Alternative approach if you want different behavior on mobile
-get visibleDemoCountWithMobile() {
-  // On very small screens (< 480px), show fewer items initially
-  if (window.innerWidth < 480) {
-    return this.showAllDemos ? this.translatedAppDemos.length : 2; // Show 2 items (1 row)
-  }
-  // On all other screens, show the normal initial count
-  return this.showAllDemos ? this.translatedAppDemos.length : this.initialDemoCount;
-}
-
-  toggleFeatures() {
-    this.showAllFeatures = !this.showAllFeatures;
-  }
   
   toggleServices() {
     this.showAllServices = !this.showAllServices;
@@ -141,15 +206,25 @@ get visibleDemoCountWithMobile() {
 
   translatedDemos: demos[] = [];
   translatedAppDemos: demos[] = [];
+  translatedTestimonials: testimonials[] = [];
   translatedFeatures: features[] = [];
 
   private translateAll() {
+    this.translatedDemos = this.demos.map(demo => ({
+      ...demo,
+      translatedName: this.translate.instant('LANDING.DEMOS.' + demo.nameKey)
+    }));
 
     this.translatedAppDemos = this.appdemos.map(app => ({
       ...app,
       translatedName: this.translate.instant('LANDING.APP_DEMOS.' + app.nameKey)
     }));
 
+    this.translatedTestimonials = this.testimonials.map(testimonial => ({
+      ...testimonial,
+      translatedSubtext: this.translate.instant('LANDING.TESTIMONIALS.' + testimonial.subtextKey),
+      translatedMessage: this.translate.instant('LANDING.TESTIMONIALS.' + testimonial.messageKey)
+    }));
 
     this.translatedFeatures = this.features.map(feature => ({
       ...feature,
@@ -158,125 +233,184 @@ get visibleDemoCountWithMobile() {
     }));
   }
 
-
-  // Portfolio Projects
-appdemos: demos[] = [
-  {
-    id: 1,
-    imgSrc: '/assets/images/portfolio/luxury-yacht.jpg',
-    nameKey: 'SHIP_UPHOLSTERY',
-    link: '/apps/gallery',
-    category: 'ship' // Add category property
-  },
-  {
-    id: 2,
-    imgSrc: '/assets/images/portfolio/fishing-vessel.jpg',
-    nameKey: 'CAR_UPHOLSTERY',
-    link: '/apps/gallery',
-    category: 'car' // Add category property
-  },
-  {
-    id: 3,
-    imgSrc: '/assets/images/portfolio/speedboat.jpg',
-    nameKey: 'FURNITURE_UPHOLSTERY',
-    link: '/mock-lab',
-    category: 'furniture' // Add category property
-  },
-  {
-    id: 4,
-    imgSrc: '/assets/images/portfolio/traditional-dhow.jpg',
-    nameKey: 'GENERAL_UPHOLSTERY',
-    link: '/apps/gallery',
-    category: 'general' // Add category property
-  },
-];
-
-
-  // Features and Services
-  features: features[] = [
-    {
+  demos: demos[] = [
+     {
       id: 1,
-      icon: 'droplet',
-      titleKey: 'WATERPROOF_MATERIALS',
-      subtextKey: 'WATERPROOF_MATERIALS_DESC'
+      imgSrc: '/assets/images/services/app.jpg',
+      nameKey: 'MOBILE_DEV',
+      link: '/mock-lab',
     },
     {
       id: 2,
-      icon: 'palette',
-      titleKey: 'CUSTOM_DESIGN',
-      subtextKey: 'CUSTOM_DESIGN_DESC'
+      imgSrc: '/assets/images/services/websites.jpg',
+      nameKey: 'WEBSITE_DEV',
+      link: '/apps/services/detail/1',
     },
+   
     {
       id: 3,
-      icon: 'anchor',
-      titleKey: 'MARINE_EXPERTISE',
-      subtextKey: 'MARINE_EXPERTISE_DESC'
+      imgSrc: '/assets/images/services/ui.jpg',
+      nameKey: 'UI_UX',
+      link: '/apps/services/detail/3',
     },
     {
       id: 4,
-      icon: 'shield-check',
-      titleKey: 'QUALITY_GUARANTEE',
-      subtextKey: 'QUALITY_GUARANTEE_DESC'
+      imgSrc: '/assets/images/services/ecvv.jpg',
+      nameKey: 'ECOMMERCE',
+      link: '/apps/services/detail/4',
     },
     {
       id: 5,
-      icon: 'sun',
-      titleKey: 'UV_RESISTANT',
-      subtextKey: 'UV_RESISTANT_DESC'
+      imgSrc: '/assets/images/services/custom.jpg',
+      nameKey: 'CUSTOM_SOFTWARE',
+      link: '/apps/services/detail/5',
     },
     {
       id: 6,
-      icon: 'clock',
-      titleKey: 'QUICK_DELIVERY',
-      subtextKey: 'QUICK_DELIVERY_DESC'
+      imgSrc: '/assets/images/services/quality.jpg',
+      nameKey: 'QA',
+      link: '/apps/services/detail/6',
+    },
+  ];
+
+  appdemos: demos[] = [
+    {
+      id: 1,
+      imgSrc: '/assets/images/projects/bloom-home.jpg',
+      nameKey: 'WEB_APPS',
+      link: 'https://bloombaby.space',
     },
     {
-      id: 7,
-      icon: 'map-pin',
-      titleKey: 'ON_SITE_SERVICE',
-      subtextKey: 'ON_SITE_SERVICE_DESC'
+      id: 2,
+      imgSrc: '/assets/images/projects/mocklab.jpg',
+      nameKey: 'MOBILE_APPS',
+      link: '/mock-lab',
     },
     {
-      id: 8,
-      icon: 'settings',
-      titleKey: 'MAINTENANCE_SUPPORT',
-      subtextKey: 'MAINTENANCE_SUPPORT_DESC'
+      id: 3,
+      imgSrc: '/assets/images/projects/bloom-shop.jpg',
+      nameKey: 'AI',
+      link: 'https://ai-signal-public.pages.dev',
     },
     {
-      id: 9,
-      icon: 'flame',
-      titleKey: 'FIRE_RESISTANT',
-      subtextKey: 'FIRE_RESISTANT_DESC'
+      id: 4,
+      imgSrc: '/assets/images/blog/cust.png',
+      nameKey: 'PATIENT_MONITORING',
+      link: '/apps/portfolios/list',
     },
     {
-      id: 10,
-      icon: 'color-swatch',
-      titleKey: 'COLOR_MATCHING',
-      subtextKey: 'COLOR_MATCHING_DESC'
+      id: 5,
+      imgSrc: '/assets/images/blog/System-Integrations.jpg',
+      nameKey: 'WEB_DEV',
+      link: '/apps/portfolios/list',
     },
     {
-      id: 11,
-      icon: 'phone',
-      titleKey: 'EMERGENCY_REPAIR',
-      subtextKey: 'EMERGENCY_REPAIR_DESC'
+      id: 6,
+      imgSrc: '/assets/images/blog/cross.png',
+      nameKey: 'WEB_DEV_2',
+      link: '/mock-lab/pricing',
+    },
+  ];
+
+  testimonials: testimonials[] = [
+    {
+      id: 1,
+      imgSrc: '/assets/images/projects/bloom-home.jpg',
+      name: 'Bloom Baby',
+      subtextKey: 'MOBILE_APP_DEV',
+      messageKey: 'TESTIMONIAL_1'
     },
     {
-      id: 12,
-      icon: 'currency-dollar',
-      titleKey: 'COMPETITIVE_PRICING',
-      subtextKey: 'COMPETITIVE_PRICING_DESC'
+      id: 2,
+      imgSrc: '/assets/images/projects/mocklab.jpg',
+      name: 'MockLab',
+      subtextKey: 'DOTNET_ANGULAR',
+      messageKey: 'TESTIMONIAL_2'
     },
     {
-      id: 13,
-      icon: 'user-check',
-      titleKey: 'CONSULTATION_SERVICE',
-      subtextKey: 'CONSULTATION_SERVICE_DESC'
-    },
-    {
-      id: 14,
-      icon: 'tool',
-      titleKey: 'INSTALLATION_SERVICE',
-      subtextKey: 'INSTALLATION_SERVICE_DESC'
+      id: 3,
+      imgSrc: '/assets/images/projects/bloom-admin.jpg',
+      name: 'AI Signal',
+      subtextKey: 'AI_INTEGRATION',
+      messageKey: 'TESTIMONIAL_3'
     }
   ];
+
+features: features[] = [
+  {
+    id: 1,
+    icon: 'layout-dashboard',
+    titleKey: 'CUSTOM_PORTALS',
+    subtextKey: 'CUSTOM_PORTALS_DESC'
+  },
+  {
+    id: 2,
+    icon: 'device-mobile',
+    titleKey: 'MOBILE_APP_DEV',
+    subtextKey: 'MOBILE_APP_DEV_DESC'
+  },
+  {
+    id: 3,
+    icon: 'brain',
+    titleKey: 'AI_INTEGRATION',
+    subtextKey: 'AI_INTEGRATION_DESC'
+  },
+  {
+    id: 4,
+    icon: 'code',
+    titleKey: 'REUSABLE_BOILERPLATES',
+    subtextKey: 'REUSABLE_BOILERPLATES_DESC'
+  },
+  {
+    id: 5,
+    icon: 'shield-lock',
+    titleKey: 'SECURE_ARCHITECTURE',
+    subtextKey: 'SECURE_ARCHITECTURE_DESC'
+  },
+  {
+    id: 6,
+    icon: 'chart-bar',
+    titleKey: 'DATA_ANALYTICS',
+    subtextKey: 'DATA_ANALYTICS_DESC'
+  },
+  {
+    id: 7,
+    icon: 'world',
+    titleKey: 'MULTILINGUAL_SUPPORT',
+    subtextKey: 'MULTILINGUAL_SUPPORT_DESC'
+  },
+  {
+    id: 8,
+    icon: 'tool',
+    titleKey: 'EASY_MAINTENANCE',
+    subtextKey: 'EASY_MAINTENANCE_DESC'
+  },
+  {
+    id: 9,
+    icon: 'server-cog',
+    titleKey: 'API_DEVELOPMENT',
+    subtextKey: 'API_DEVELOPMENT_DESC'
+  },
+  {
+    id: 10,
+    icon: 'credit-card',
+    titleKey: 'PAYMENT_INTEGRATION',
+    subtextKey: 'PAYMENT_INTEGRATION_DESC'
+  },
+  {
+    id: 11,
+    icon: 'refresh',
+    titleKey: 'ONGOING_SUPPORT',
+    subtextKey: 'ONGOING_SUPPORT_DESC'
+  },
+  {
+    id: 12,
+    icon: 'book',
+    titleKey: 'DEVELOPER_DOCS',
+    subtextKey: 'DEVELOPER_DOCS_DESC'
+  },
+
+];
+
+
 }

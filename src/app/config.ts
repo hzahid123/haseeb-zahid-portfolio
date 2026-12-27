@@ -19,7 +19,7 @@ export const defaults: AppSettings = {
   boxed: true,
   horizontal: false,
   cardBorder: false,
-  activeTheme: 'aqua_theme',
+  activeTheme: 'blue_theme',
   language: 'en-us',
   navPos: 'side',
 };

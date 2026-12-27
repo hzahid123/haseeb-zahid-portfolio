@@ -40,7 +40,7 @@ export class AppPricingComponent {
     {
       id: 1,
       plan: 'Silver',
-      imgSrc: '/assets/images/backgrounds/silver.jpg',
+      imgSrc: '/assets/images/backgrounds/silver.png',
       btnText: 'Choose Silver',
       free: true,
       rules: [
@@ -69,7 +69,7 @@ export class AppPricingComponent {
     {
       id: 2,
       plan: 'Bronze',
-      imgSrc: '/assets/images/backgrounds/bronze.jpg',
+      imgSrc: '/assets/images/backgrounds/bronze.png',
       btnText: 'Choose Bronze',
       free: false,
       popular: true,
@@ -100,7 +100,7 @@ export class AppPricingComponent {
     {
       id: 3,
       plan: 'Gold',
-      imgSrc: '/assets/images/backgrounds/gold.jpg',
+      imgSrc: '/assets/images/backgrounds/gold.png',
       btnText: 'Choose Gold ',
       free: false,
       planPrice: 22.99,

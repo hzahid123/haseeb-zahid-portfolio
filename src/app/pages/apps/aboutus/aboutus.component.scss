@@ -1,699 +1,344 @@
-/* Clean About Us Styles - Only Used Components */
-
-// Color Variables
-:root {
-  --primary-blue: #0074BA;
-  --light-blue: #4da6d9;
-  --dark-blue: #005a91;
-  --gradient-primary: linear-gradient(135deg, #0074BA 0%, #4da6d9 100%);
-  --gradient-hero: linear-gradient(135deg, #0074BA 0%, #4da6d9 50%, #87ceeb 100%);
-  --text-dark: #1a1a1a;
-  --text-light: #666;
-  --white: #ffffff;
-  --light-gray: #f8f9fa;
-  --border-light: #e9ecef;
-  --accent-gold: #ffd700;
-}
-
-/* Global Styles */
-* {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
-  color: var(--text-dark);
-}
-
-/* Hero Section */
-.hero-section {
-  position: relative;
-  min-height: auto;
-  padding: 4rem 0;
-  overflow: hidden;
+/* Add this to your styles.scss */
+@import 'swiper/swiper-bundle.css';
+.card-transparent{
+  background-color: #8681811a ;               backdrop-filter: blur(10px);
   
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-      radial-gradient(circle at 20% 80%, rgba(0, 116, 186, 0.3) 0%, transparent 50%),
-      radial-gradient(circle at 80% 20%, rgba(77, 166, 217, 0.3) 0%, transparent 50%),
-      var(--gradient-hero);
-    z-index: 1;
+}
+
+.value-icon {
+  color: #0b4f8c !important;
+
+  &:hover {
+    color: white !important;
   }
 }
 
 .hero-image-container-aboutus {
   position: relative;
   width: 100%;
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 0;
+  height: 630px;
+  left: calc(-70vw + 70%);
   
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('/assets/images/shipsImage/2.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    opacity: 0.1;
-    z-index: 2;
-  }
-  
-  &::after {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: 
-      radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-    background-size: 60px 60px;
-    animation: float-bg 20s linear infinite;
-    z-index: 3;
-  }
+  background-image: url('/assets/images/aboutus/dd.jpg');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
 }
-
-@keyframes float-bg {
-  0% { transform: translateX(-100px) translateY(-100px); }
-  100% { transform: translateX(100px) translateY(100px); }
-}
-
 .hero-content {
-  position: relative;
-  max-width: 1400px;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  z-index: 4;
+  position: absolute;
+  bottom: 0;
+  left: 1%; //it giving margin from left side
+  right: 0;
+  padding: 60px;
   
-  @media (max-width: 768px) {
-    padding: 1rem;
+   @media (max-width: 768px) {
+    margin-top: 20px;
+    padding: 20px;
+
   }
 }
 
-.hero-title {
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 900;
-  background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 50%, #e6f3ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.1;
-  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-  letter-spacing: -2px;
-  position: relative;
-  margin-top: 2rem;
-  margin-bottom: 1rem;
-  animation: heroTitleFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 4px;
-    background: var(--accent-gold);
-    border-radius: 2px;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-  }
+ 
+.hero-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+ 
+
+
+
+
+
+
+.floating-card-content {
+  max-width: 100%;
 }
 
-.hero-subtitle {
-  font-size: clamp(1.3rem, 3vw, 2rem);
-  color: rgba(255, 255, 255, 0.95);
-  margin-bottom: 2rem;
-  font-weight: 400;
-  line-height: 1.6;
-  animation: heroSubtitleFadeIn 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes heroTitleFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes heroSubtitleFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-// Experience Badge
-.experience-badge {
-  position: relative;
-  background: linear-gradient(135deg, var(--accent-gold) 0%, #ffed4e 100%);
-  color: var(--text-dark);
-  padding: 1.2rem 2rem;
-  border-radius: 40px;
-  font-weight: 800;
+.service-title {
   font-size: 1.1rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  box-shadow: 
-    0 15px 40px rgba(255, 215, 0, 0.4),
-    0 8px 20px rgba(0, 0, 0, 0.2);
-  animation: badgeFloat 3s ease-in-out infinite;
-  z-index: 4;
-  border: 3px solid rgba(255, 255, 255, 0.8);
-  margin-bottom: 2rem;
-  
-  @media (max-width: 768px) {
-    padding: 0.8rem 1.5rem;
-    font-size: 0.9rem;
-  }
-  
-  @media (max-width: 480px) {
-    padding: 0.6rem 1rem;
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-  }
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #fff7f7;
 }
 
-@keyframes badgeFloat {
-  0%, 100% { 
-    transform: translateY(0px) rotate(-1deg); 
-  }
-  50% { 
-    transform: translateY(-8px) rotate(1deg); 
-  }
+.service-title-dis {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #fff7f7;
 }
 
-.team-showcase {
+/* Main Content */
+.service-main-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3rem;
-  flex-wrap: wrap;
-  margin-bottom: 3rem;
-  
-  @media (max-width: 768px) {
-    gap: 2rem;
-  }
-  
-  @media (max-width: 480px) {
-    flex-direction: column;
-    gap: 2.5rem;
-  }
+  justify-content: start;
 }
 
-.team-member {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: teamMemberFadeIn 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  
-  &:nth-child(1) {
-    animation-delay: 0.2s;
-  }
-  
-  &:nth-child(2) {
-    animation-delay: 0.4s;
-  }
-  
-  &:nth-child(3) {
-    animation-delay: 0.6s;
-  }
-  
-  &.founder {
-    .hero-image-wrapper {
-      width: 200px;
-      height: 200px;
-      
-      @media (max-width: 768px) {
-        width: 180px;
-        height: 180px;
-      }
-      
-      &::before {
-        border-color: rgba(255, 215, 0, 0.5);
-        border-width: 4px;
-      }
-      
-      &::after {
-        border-color: rgba(255, 215, 0, 0.3);
-        border-width: 3px;
-      }
-    }
-    
-    .member-role {
-      background: linear-gradient(135deg, var(--accent-gold) 0%, #ffed4e 100%);
-      color: var(--text-dark);
-      font-weight: 800;
-    }
-  }
-  
-  &.manager {
-    .hero-image-wrapper {
-      width: 160px;
-      height: 160px;
-      
-      @media (max-width: 768px) {
-        width: 150px;
-        height: 150px;
-      }
-    }
-    
-    .member-role {
-      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
-      color: var(--white);
-      font-weight: 700;
-    }
-  }
+.first-letter {
+  color: #000;
 }
 
-@keyframes teamMemberFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(30px) scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.hero-image-wrapper {
-  position: relative;
-  margin-bottom: 1rem;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: -15px;
-    left: -15px;
-    right: -15px;
-    bottom: -15px;
-    border: 2px solid rgba(0, 116, 186, 0.3);
-    border-radius: 50%;
-    animation: rotate 20s linear infinite;
-    z-index: 1;
-  }
-  
-  &::after {
-    content: '';
-    position: absolute;
-    top: -25px;
-    left: -25px;
-    right: -25px;
-    bottom: -25px;
-    border: 2px solid rgba(0, 116, 186, 0.2);
-    border-radius: 50%;
-    animation: rotate-reverse 25s linear infinite;
-    z-index: 1;
-  }
-}
-
-.hero-image {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
+.overview-paragraphs {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.6;
   position: relative;
   z-index: 2;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 
-    0 15px 40px rgba(0, 0, 0, 0.3),
-    0 8px 20px rgba(0, 116, 186, 0.4);
-  animation: imageFloat 4s ease-in-out infinite;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  
-  &:hover {
-    transform: scale(1.05);
-    box-shadow: 
-      0 20px 50px rgba(0, 0, 0, 0.4),
-      0 10px 25px rgba(0, 116, 186, 0.5);
-  }
-}
-
-.member-role {
-  padding: 0.7rem 1.5rem;
-  border-radius: 25px;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  box-shadow: 
-    0 8px 20px rgba(0, 0, 0, 0.2),
-    0 4px 10px rgba(0, 116, 186, 0.3);
-  position: relative;
-  z-index: 3;
-  animation: roleFloat 3s ease-in-out infinite;
-  
-  @media (max-width: 768px) {
-    padding: 0.5rem 1rem;
-    font-size: 0.8rem;
-  }
-}
-
-@keyframes roleFloat {
-  0%, 100% { 
-    transform: translateY(0px); 
-  }
-  50% { 
-    transform: translateY(-3px); 
-  }
-}
-
-@keyframes rotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes rotate-reverse {
-  0% { transform: rotate(360deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes imageFloat {
-  0%, 100% { 
-    transform: translateY(0px) rotate(0deg); 
-  }
-  50% { 
-    transform: translateY(-8px) rotate(1deg); 
-  }
-}
-
-.hero-cta-section {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-  animation: ctaFadeIn 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  position: relative;
-  z-index: 5;
-}
-
-@keyframes ctaFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-cta-button {
-  background: linear-gradient(135deg, var(--accent-gold) 0%, #ffed4e 100%);
-  color: var(--text-dark);
-  padding: 1.2rem 3rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  border: none;
-  border-radius: 60px;
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 
-    0 10px 30px rgba(255, 215, 0, 0.4),
-    0 4px 15px rgba(0, 0, 0, 0.2);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  position: relative;
-  overflow: hidden;
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
-    transition: all 0.4s ease;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-  }
-  
-  &:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 
-      0 20px 50px rgba(255, 215, 0, 0.5),
-      0 8px 25px rgba(0, 0, 0, 0.3);
-    
-    &::before {
-      width: 300px;
-      height: 300px;
-    }
-  }
-}
-
-/* Floating Animation */
-.floating-animation {
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-/* Main Content Section */
-.content-section {
-  padding: 0;
-  background: var(--white);
-  position: relative;
-  z-index: 3;
 }
 
 .margins {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  position: relative;
-  z-index: 2;
+  margin: 30px;
   
   @media (max-width: 768px) {
-    padding: 0 1rem;
+    margin: 15px;
   }
 }
 
-/* Values Section */
-.values-section {
-  margin: 12px;
-  padding: 12px;
-  background: var(--gradient-primary);
-  border-radius: 40px;
+/* Mission/Vision Sections */
+.mission-section {
+  margin: 60px 0;
+  position: relative;
+  
+  @media (max-width: 768px) {
+    margin: 40px 0;
+  }
+}
+.mission-container {
+  position: relative;
+  max-width: auto;
+  }
+
+
+.mission-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  margin-bottom: 40px;
+  
+  @media (max-width: 768px) {
+    margin-bottom: 20px;
+  }
+}
+
+.mission-card {
+  background-color: #8681811a;   // transparent grey
+  backdrop-filter: blur(10px);   // blur effect
+  border-radius: 30px;
+  padding: 40px;
+  border: none;
+  transition: all 0.5s ease-in-out;
+
+  @media (max-width: 768px) {
+    padding: 30px 20px;
+    border-radius: 20px;
+  }
+}
+
+
+
+
+.mission-text {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.6;
+  color: white;
   position: relative;
   z-index: 2;
-  clear: both;
-  
-  .values-header {
-    text-align: center;
-    margin-bottom: 4rem;
-    
-    .section-title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      color: var(--white);
-      margin-bottom: 1rem;
-      letter-spacing: 2px;
-    }
-    
-    .section-subtitle {
-      font-size: 1.3rem;
-      color: rgba(255, 255, 255, 0.9);
-      font-weight: 400;
-    }
-  }
-  
+  margin: 0;
+    text-align: start; // 👈 This line aligns text
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Values Section with Swiper  we will import swiper to work ok hahahahahaahahahahah*/
+@import 'swiper/swiper-bundle.css';
+
+.values-section {
+  margin-top: 60px;
+  padding: 60px 20px;
+
   .values-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem;
-    padding: 0 2rem;
-    max-width: 800px;
-    margin: 0 auto;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .values-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+  .section-title {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 400;
+  color: #555;
+  margin: 0;
+}
+
+
+  .swiper {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding-bottom: 40px;
     
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      padding: 0 1rem;
+    &-wrapper {
+      width: 100%;
+      height: 100%;
+    }
+    
+    &-slide {
+      width: 85%;
+      height: auto;
     }
   }
-  
-  .value-card {
-    background: var(--white) !important;
-    border-radius: 25px;
-    padding: 2.5rem;
-    text-align: center;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    border: 1px solid var(--border-light);
-    
-    @media (max-width: 768px) {
-      padding: 2rem;
-    }
-    
-    &:hover {
-      transform: translateY(-15px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
-      
-      .value-icon {
-        transform: scale(1.1) rotate(5deg);
-      }
-    }
-    
+
+
+ .value-card {
+  background: #0000004D;
+  border-radius: 16px;
+  padding: 30px;
+  height: 100%;
+  transition: all 0.3s ease;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-5px);
+    background-color: #0b4f8c;
+
     .value-icon {
-      font-size: 3.5rem;
-      color: var(--primary-blue);
-      margin-bottom: 1.5rem;
-      transition: all 0.3s ease;
-      position: relative;
-      z-index: 2;
+      color: white !important;
+    }
+  }
+}
+
+
+  .swiper-pagination {
+    position: relative;
+    margin-top: 20px;
+    
+    &-bullet {
+      background: #0b4f8c;
+      opacity: 0.5;
       
-      @media (max-width: 768px) {
-        font-size: 3rem;
+      &-active {
+        opacity: 1;
       }
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 40px 15px;
+    
+    .values-grid {
+      display: none;
+    }
+    
+    .swiper {
+      display: block;
+      overflow: hidden;
+    }
+    
+    .value-card {
+      padding: 25px 20px;
+      margin: 0 10px;
+    }
+  }
+  @media (max-width: 768px) {
+    .swiper {
+      display: block;
       
-      &::before {
-        font-family: inherit;
-        font-weight: bold;
-      }
-      
-      &.quality::before {
-        content: '💎';
-      }
-      
-      &.design::before {
-        content: '🎨';
-      }
-      
-      &.time::before {
-        content: '⏰';
-      }
-      
-      &.satisfaction::before {
-        content: '🤝';
+      &-slide {
+        padding: 0 5px;
+        box-sizing: border-box;
       }
     }
     
-    .value-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text-dark) !important;
-      margin-bottom: 1rem;
-      position: relative;
-      z-index: 2;
-      
-      @media (max-width: 768px) {
-        font-size: 1.2rem;
-      }
-    }
-    
-    .value-description {
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--text-dark) !important;
-      position: relative;
-      z-index: 2;
-      font-weight: 500;
-      
-      @media (max-width: 768px) {
-        font-size: 0.9rem;
-      }
+    .value-card {
+      width: 100%;
+      margin: 0;
     }
   }
 }
 
-/* Card Styles */
-.cardWithShadow {
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-  border: none;
-  border-radius: 20px;
-  overflow: visible;
-  position: relative;
-  z-index: 1;
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-  .hero-section {
-    padding: 2rem 0;
-  }
+.mobile-only {
+  display: none;
   
-  .hero-image-container-aboutus {
-    min-height: 70vh;
-  }
-  
-  .hero-title {
-    margin-top: 1rem;
-  }
-  
-  .experience-badge {
-    margin-bottom: 1.5rem;
-  }
-  
-  .team-showcase {
-    margin-bottom: 2rem;
-  }
-  
-  .hero-cta-section {
-    margin-bottom: 1.5rem;
+  @media (max-width: 768px) {
+    display: block;
   }
 }
 
-.glitter-text {
-  background: linear-gradient(90deg, #0074ba, #00cfff, #0074ba);
-  background-size: 200% auto;
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: shine 2s linear infinite;
-}
-
-@keyframes shine {
-  to {
-    background-position: 200% center;
+.desktop-only {
+  display: block;
+  
+  @media (max-width: 768px) {
+    display: none;
   }
 }
 
-.zoom-effect {
-  display: inline-block;
-  animation: zoomInOut 1s ease-in-out 3;
+
+/* Video Section */
+.video-container {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  
+
+    @media (max-width: 768px) {
+      iframe {
+              height: 250px;
+
+      }
+      
+  }
 }
 
-@keyframes zoomInOut {
-  0%, 100% {
-    transform: scale(1);
-  }
-  25% {
-    transform: scale(1.2);
-  }
-  50% {
-    transform: scale(0.9);
-  }
-  75% {
-    transform: scale(1.1);
-  }
+
+.content-column {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+    text-align: justify; // 👈 This line aligns text
+
 }

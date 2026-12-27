@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, Input, ViewEncapsulation, OnInit, HostListener, OnDestroy } from '@angular/core';
+import { Component, Output, EventEmitter, Input, ViewEncapsulation, OnInit } from '@angular/core';
 import { CoreService } from 'src/app/services/core.service';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,8 +12,8 @@ import { BrandingComponent } from '../../vertical/sidebar/branding.component';
 import { ChangeDetectorRef } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { ScrollService } from 'src/app/services/scroll.service';
-import { trigger, transition, style, animate, state } from '@angular/animations';
-
+import { Location } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-header',
   imports: [
@@ -26,32 +26,9 @@ import { trigger, transition, style, animate, state } from '@angular/animations'
     TranslateModule,
   ],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss'],
-  encapsulation: ViewEncapsulation.None,
-  animations: [
-    trigger('fadeInOut', [
-      transition(':enter', [
-        style({ opacity: 0 }),
-        animate('0.2s ease-in', style({ opacity: 1 }))
-      ]),
-      transition(':leave', [
-        animate('0.15s ease-out', style({ opacity: 0 }))
-      ])
-    ]),
-    trigger('buttonHover', [
-      state('default', style({
-        transform: 'scale(1)',
-        boxShadow: 'none'
-      })),
-      state('hover', style({
-        transform: 'scale(1.05)',
-        boxShadow: '0 4px 8px rgba(0, 116, 186, 0.3)'
-      })),
-      transition('default <=> hover', animate('0.2s ease-in-out'))
-    ])
-  ]
+  encapsulation: ViewEncapsulation.None
 })
-export class HeaderComponent implements OnInit, OnDestroy {
+export class HeaderComponent implements OnInit {
   @Input() showToggle = true;
   @Input() toggleChecked = false;
   @Output() toggleMobileNav = new EventEmitter<void>();
@@ -62,8 +39,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   translatedServices: any[] = [];
   translatedAboutUs: any[] = [];
   translatedApps: any[] = [];
-  isScrolled = false;
-  hoverState = 'default';
+  translatedPortfolios: any[] = [];
   
   showFiller = false;
 
@@ -96,28 +72,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private scrollService: ScrollService,
     private translate: TranslateService,
     private cdRef: ChangeDetectorRef,
+  //     private location: Location,
+
+  // private router: Router,
   ) {
     translate.setDefaultLang('en');
     translate.use('en');
-  }
-
-  @HostListener('window:scroll', ['$event'])
-  onWindowScroll() {
-    this.isScrolled = window.scrollY > 10;
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onWindowResize() {
-    if (window.innerWidth > 959 && this.isMobileMenuOpen) {
-      this.closeMobileMenu();
-    }
-  }
-
-  @HostListener('document:keydown.escape', ['$event'])
-  onEscapeKey(event: KeyboardEvent) {
-    if (this.isMobileMenuOpen) {
-      this.closeMobileMenu();
-    }
   }
 
   ngOnInit() {
@@ -127,9 +87,29 @@ export class HeaderComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy() {
-    this.cleanupBodyStyles();
+  
+   goToContact() {
+    this.scrollService.scrollTo('contact-section');
   }
+  goToFaq() {
+  this.scrollService.scrollTo('faq-section');
+}
+goToGeographies() {
+  this.scrollService.scrollTo('geographies-section');
+}
+// navigateFromHeader(link: string) {
+//   console.log('Before replaceState:', window.history.length, history.state);
+//   this.location.replaceState(this.location.path());
+//   console.log('After replaceState:', window.history.length, history.state);
+
+//   this.router.navigateByUrl(link).then(() => {
+//     console.log('After navigateByUrl:', window.history.length, history.state);
+//   });
+// }
+
+
+
+
 
   private translateAll() {
     this.translatedServices = this.services.map(service => ({
@@ -146,68 +126,52 @@ export class HeaderComponent implements OnInit, OnDestroy {
       ...app,
       translatedTitle: this.translate.instant('APPS.' + app.titleKey)
     }));
+
+    
+    this.translatedPortfolios = this.portfolio.map(portfolio => ({
+      ...portfolio,
+      translatedTitle: this.translate.instant('portfolio.' + portfolio.titleKey)
+    }));
+    
+    
   }
 
-  changeLanguage(lang: any): void {
+
+    changeLanguage(lang: any): void {
     this.translate.use(lang.code);
     this.selectedLanguage = lang;
     document.documentElement.dir = lang.code === 'ar-KW' ? 'rtl' : 'ltr';
     document.documentElement.lang = lang.code;
     this.cdRef.detectChanges();
   }
+  // so below methode  is to applied all changes on project to do RTL(right to left  )direction of all project grids and components
+
+// changeLanguage(lang: any): void {
+//   this.translate.use(lang.code);
+//   this.selectedLanguage = lang;
+  
+//   // Set document direction and lang attribute
+//   document.documentElement.dir = lang.code === 'ar-KW' ? 'rtl' : 'ltr';
+//   document.documentElement.lang = lang.code;
+  
+//   // Add these classes to body
+//   if (lang.code === 'ar-KW') {
+//     document.body.classList.add('rtl');
+//     document.body.classList.remove('ltr');
+//   } else {
+//     document.body.classList.add('ltr');
+//     document.body.classList.remove('rtl');
+//   }
+  
+  // this.cdRef.detectChanges();
+
+  // }
 
   toggleMobileMenu() {
-    console.log('Toggle mobile menu clicked, current state:', this.isMobileMenuOpen);
-    
-    if (this.isMobileMenuOpen) {
-      this.closeMobileMenu();
-    } else {
-      this.openMobileMenu();
-    }
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+    this.toggleMobileFilterNav.emit();
   }
-
-  private openMobileMenu() {
-    console.log('Opening mobile menu');
-    this.isMobileMenuOpen = true;
-    document.body.classList.add('menu-open');
-    this.cdRef.detectChanges();
-  }
-
-  private closeMobileMenu() {
-    console.log('Closing mobile menu');
-    this.isMobileMenuOpen = false;
-    this.cleanupBodyStyles();
-    this.cdRef.detectChanges();
-  }
-
-  private cleanupBodyStyles() {
-    document.body.classList.remove('menu-open');
-  }
-
-  onOverlayClick() {
-    this.closeMobileMenu();
-  }
-
-  onMobileNavClick() {
-    this.closeMobileMenu();
-  }
-
-  goToContact() {
-    this.scrollService.scrollTo('contact-section');
-    this.closeMobileMenu();
-  }
-
-  goToFaq() {
-    this.scrollService.scrollTo('faq-section');
-    this.closeMobileMenu();
-  }
-
-  goToGeographies() {
-    this.scrollService.scrollTo('geographies-section');
-    this.closeMobileMenu();
-  }
-
-  options = this.settings.getOptions();
+    options = this.settings.getOptions();
 
   private emitOptions() {
     this.optionsChange.emit(this.options);
@@ -218,7 +182,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.emitOptions();
   }
 
-  // Navigation items
+
+
+  // ... rest of your existing methods (setlightDark, emitOptions)
+
   apps: any[] = [
     {
       id: 1,
@@ -235,25 +202,39 @@ export class HeaderComponent implements OnInit, OnDestroy {
   services: any[] = [
     {
       id: 1,
-      titleKey: 'SHIP_UPHOLSTERY',
+      titleKey: 'WEB_DEV',
       link: '/apps/services/detail/1',
+      
     },
     {
       id: 2,
-      titleKey: 'CAR_UPHOLSTERY',
+      titleKey: 'MOBILE_DEV',
       link: '/apps/services/detail/2',
     },
     {
       id: 3,
-      titleKey: 'FURNITURE_UPHOLSTERY',
+      titleKey: 'UI_UX',
       link: '/apps/services/detail/3',
     },
     {
       id: 4,
-      titleKey: 'GENERAL_UPHOLSTERY',
+      titleKey: 'ECOMMERCE',
       link: '/apps/services/detail/4',
+    },
+    {
+      id: 5,
+      titleKey: 'CUSTOM_SOFTWARE',
+      link: '/apps/services/detail/5',
+    },
+    {
+      id: 6,
+      titleKey: 'QA',
+      link: '/apps/services/detail/6',
     }
   ];
+
+
+
 
   aboutus: any[] = [
     {
@@ -263,8 +244,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     },
     {
       id: 2,
-      titleKey: 'GEOGRAPHY',
+      titleKey: 'GEOGRAPHIES',
       link: '/apps/geographies',
     }
   ];
+  portfolio: any[] = [{
+  link: '/apps/portfolios/list',
+  titleKey: 'Portfolios'
+  }]
 }

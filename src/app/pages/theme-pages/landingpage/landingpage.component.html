@@ -1,117 +1,280 @@
 <mat-sidenav-container>
   <mat-sidenav-content>
-    
-<div class="video-banner-section position-relative overflow-hidden">
-  <!-- Video Background -->
-    <div class="video-background-wrapper">
-        <video autoplay muted loop playsinline class="video-background">
-         <!-- <source src="assets/images/landingpage/1.webm" type="video/webm"> -->
-          <source src="https://raw.githubusercontent.com/hzahid123/najoom-al-dera/main/src/assets/images/landingpage/1.webm" type="video/webm">
+    <div class="video-banner-section position-relative overflow-hidden">
+      <!-- Video Background -->
+      <div class="video-background-wrapper">
+        <video autoplay muted loop playsinline preload="metadata" class="video-background" poster="assets/images/landingpage/1.jpg">
+          <source src="assets/images/landingpage/1.webp" type="video/webp">
+          <source src="assets/images/landingpage/1.webm" type="video/webm">
+          <source src="assets/images/landingpage/1.mp4" type="video/mp4">
+          <!-- Optional fallback text -->
+          Your browser does not support the video tag.
         </video>
       </div>
-  
-  <!-- Content Overlay -->
-  <div class="container position-relative z-index-1" >
-    <div class="row" >
-      <div class="col-lg-6 d-flex align-items-center">
-        <div class="video-banner-content">
-          <span class="f-s-16 f-w-600 m-b-16 d-flex align-items-center">
-            <i-tabler name="rocket" class="text-secondary m-r-8"></i-tabler>
-            {{ "LANDING.BANNER.SUBTITLE" | translate }}
-          </span>
-          <h1 class="banner-title m-0">
-            {{ "LANDING.BANNER.TITLE_PART1" | translate }}
-            <span class="text-primary">{{
-              "LANDING.BANNER.TITLE_PART2" | translate
-              }}</span>
-            {{ "LANDING.BANNER.TITLE_PART3" | translate }}
-          </h1>
-          <p class="f-s-18 p-y-24 m-t-12 m-0 banner-subtitle">
-            {{
-            "LANDING.BANNER.DESCRIPTION"
-            | translate : { company: "Haseeb Zahid" }
-            }}
-          </p>
-          <div class="m-t-24 hstack">
-            <a mat-flat-button (click)="goToContact()" class="btn-custom ">
-              {{ "LANDING.BANNER.BUTTON" | translate }}
-            </a>
+
+      <!-- Content Overlay -->
+      <div class="container position-relative z-index-1">
+        <div class="row">
+          <div class="col-lg-6 d-flex align-items-center">
+            <div class="video-banner-content">
+              <span class="f-s-16 f-w-600 m-b-16 d-flex align-items-center">
+                <i-tabler name="rocket" class="text-secondary m-r-8"></i-tabler>
+                {{ "LANDING.BANNER.SUBTITLE" | translate }}
+              </span>
+              <h1 class="banner-title m-0">
+                {{ "LANDING.BANNER.TITLE_PART1" | translate }}
+                <span class="text-primary">{{
+                  "LANDING.BANNER.TITLE_PART2" | translate
+                }}</span>
+                {{ "LANDING.BANNER.TITLE_PART3" | translate }}
+              </h1>
+              <p class="f-s-18 p-y-24 m-t-12 m-0 banner-subtitle">
+                {{
+                  "LANDING.BANNER.DESCRIPTION"
+                    | translate : { company: "Haseeb Zahid" }
+                }}
+              </p>
+              <div class="m-t-24 hstack">
+                <a mat-flat-button (click)="goToContact()" class="btn-custom">
+                  {{ "LANDING.BANNER.BUTTON" | translate }}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
 
-    <div class="spacer values-section " id="demos">
-      <div class="container">
-
-<div class="demos-section m-t-24  ">
-  
-  <!-- Gallery Icons Grid -->
-<div class="gallery-icons-grid">
-  @for(app of translatedAppDemos.slice(0, visibleDemoCount); track app.id) {
-    <a [routerLink]="[app.link]" [queryParams]="{category: app.category}" class="gallery-icon-item">
-      <div class="icon-container">
-        <div class="gallery-icon-wrapper" [class]="'icon-style-' + app.id">
-          <i-tabler name="photo" class="gallery-icon-svg"></i-tabler>
-        </div>
-      </div>
-      <h3 class="gallery-title">{{ app.translatedName }}</h3>
-    </a>
-  }
-</div>
-  
-  @if (translatedAppDemos.length > initialDemoCount) {
-  <div class="text-center m-t-16">
-    <button class="view-more-btn" (click)="toggleDemos()">
-      {{ showAllDemos ? ('LANDING.VIEW_LESS_DEMOS' | translate) : ('LANDING.VIEW_MORE_DEMOS' | translate) }}
-      <mat-icon class="btn-icon">{{ showAllDemos ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</mat-icon>
-    </button>
-  </div>
-  }
-</div>
-
-
-    </div>
-    </div>
     <!-- ------------------------------------------------------------------
-    End Template
+    Template
     ------------------------------------------------------------------ -->
 
 
-    <div class="spacer" id="services"><div class="container">
-      <div class="text-center m-t-30 m-b-32"><span class="bg-primary p-8 rounded-pill text-white f-w-600 p-x-10">MY SERVICES</span>
-      <h2 class="m-t-16">Personal services by Haseeb Zahid — no agency</h2></div>
-      <div class="row m-t-24">
-        @for(feature of translatedFeatures.slice(0,8); track feature.id) {
-          <div class="col-sm-6 col-lg-3 m-b-24"><mat-card class="cardWithShadow service-card p-24 h-100">
-            <i-tabler [name]="feature.icon" class="icon-40 text-primary"></i-tabler>
-            <h6 class="f-s-18 f-w-600 m-t-16">{{feature.translatedTitle}}</h6>
-            <p class="f-s-14 lh-base">{{feature.translatedSubtext}}</p></mat-card></div>
-        }
+    
+          <!-- Services -->
+    <div class="spacer values-section" id="demos">
+      <div class="container_landingpage">
+        <div class="services-section">
+          <div class="text-center m-t-30 m-b-32">
+            <span class="bg-primary textdesign p-8 rounded-pill text-white f-w-600 p-x-10">
+              {{ "LANDING.SERVICES" | translate }}
+            </span>
+            <h2 class="m-t-16">
+              {{ "LANDING.SERVICESpara" | translate }}
+            </h2>
+          </div>
+
+          <!-- Services -->
+          <div class="cards-grid">
+            @for(demo of translatedDemos.slice(0, visibleServiceCount); track demo.id) {
+              <a [href]="demo.link" class="service-card">
+                <div class="img-container">
+                  <!-- <picture>
+                    <source [srcset]="demo.imgSrc.replace('.png','.webp')" type="image/webp">
+                    <img [src]="demo.imgSrc"
+                         alt="demos"
+                         class="uniform-image"
+                         loading="lazy"
+                         decoding="async" />
+                  </picture> -->
+                                <img
+  mat-card-image
+  [src]="toWebp(demo?.imgSrc)"
+                           class="uniform-image"
+
+  loading="lazy"
+  decoding="async"
+/>
+                  <div class="card-title">
+                    <span class="title-text">{{ demo.translatedName }}</span>
+                  </div>
+                </div>
+              </a>
+            }
+          </div>
+
+          @if (translatedDemos.length > initialServiceCount) {
+            <div class="text-center m-t-16">
+              <button class="view-more-btn" (click)="toggleServices()">
+                {{
+                  showAllServices
+                    ? ('LANDING.VIEW_LESS_SERVICES' | translate)
+                    : ('LANDING.VIEW_MORE_SERVICES' | translate)
+                }}
+                <mat-icon class="btn-icon">{{
+                  showAllServices ? "keyboard_arrow_up" : "keyboard_arrow_down"
+                }}</mat-icon>
+              </button>
+            </div>
+          }
+        </div>
+
+        
+          <!-- Demos/Blogs -->
+        <div class="demos-section m-t-24">
+          <div class="text-center m-t-30 m-b-32">
+            <span class="bg-primary textdesign p-8 rounded-pill text-white f-w-600 p-x-10">
+              {{ "LANDING.DEMOS_BLOGS" | translate }}
+            </span>
+            <h2 class="m-t-16">
+              {{ "LANDING.DEMOS_BLOGSpara" | translate }}
+            </h2>
+          </div>
+
+          <!-- Demos/Blogs -->
+          <div class="cards-grid">
+            @for(app of translatedAppDemos.slice(0, visibleDemoCount); track app.id) {
+              <a [href]="app.link" class="demo-card">
+                <div class="img-container">
+                  <picture>
+                    <source [srcset]="app.imgSrc.replace('.png','.webp')" type="image/webp">
+                    <img [src]="app.imgSrc"
+                         alt="apps"
+                         class="uniform-image"
+                         loading="lazy"
+                         decoding="async" />
+                  </picture>
+                  <div class="card-title">
+                    <span class="title-text">{{ app.translatedName }}</span>
+                  </div>
+                </div>
+              </a>
+            }
+          </div>
+
+          @if (translatedAppDemos.length > initialDemoCount) {
+            <div class="text-center m-t-16">
+              <button class="view-more-btn" (click)="toggleDemos()">
+                {{
+                  showAllDemos
+                    ? ('LANDING.VIEW_LESS_DEMOS' | translate)
+                    : ('LANDING.VIEW_MORE_DEMOS' | translate)
+                }}
+                <mat-icon class="btn-icon">{{
+                  showAllServices ? "keyboard_arrow_up" : "keyboard_arrow_down"
+                }}</mat-icon>
+              </button>
+            </div>
+          }
+        </div>
       </div>
-      <div class="text-center m-t-16"><a mat-flat-button class="btn-custom" href="https://wa.me/923044756078" target="_blank" rel="noopener">WhatsApp +92 304 4756078</a>
-      <a mat-stroked-button class="m-l-8" routerLink="/mock-lab">MockLab — Mock Interviews</a></div>
-    </div></div>
-    <div class="spacer" id="proof"><div class="container">
-      <h2 class="section-title text-center">Proof, not promises — open the live work</h2>
-      <div class="row m-t-24">
-        <div class="col-md-4 m-b-24"><mat-card class="cardWithShadow proof-card p-24 h-100"><h6 class="f-s-18 f-w-600">Bloom Baby</h6><p>Live e-commerce store + admin, COD, shipping, coupons, reviews and order tracking.</p><a href="https://bloombaby.space" target="_blank" rel="noopener">bloombaby.space</a></mat-card></div>
-        <div class="col-md-4 m-b-24"><mat-card class="cardWithShadow proof-card p-24 h-100"><h6 class="f-s-18 f-w-600">AI Signal</h6><p>Astro AI/tech news site with private admin for manual article writing.</p><a href="https://ai-signal-public.pages.dev" target="_blank" rel="noopener">ai-signal-public.pages.dev</a></mat-card></div>
-        <div class="col-md-4 m-b-24"><mat-card class="cardWithShadow proof-card p-24 h-100"><h6 class="f-s-18 f-w-600">MockLab</h6><p>Mock interviews, written feedback and roadmap — PKR 2,000/session.</p><a routerLink="/mock-lab">Open MockLab pages</a> · <a href="https://mocklab-haseeb.vercel.app" target="_blank" rel="noopener">Live MockLab</a></mat-card></div>
+    </div>
+
+    <!-- ------------------------------------------------------------------
+    Testimonial
+    ------------------------------------------------------------------ -->
+    <div class="spacer" id="packages">
+      <div class="container">
+        <div class="text-center m-b-32">
+          <span class="bg-primary p-8 rounded-pill text-white f-w-600 p-x-10">Packages</span>
+          <h2 class="m-t-16">Launch Store, Growth Store, Custom App &amp; Mock Interview</h2>
+          <p>40% start, 40% preview approval, 20% launch. Preview first, daily done/remaining reports.</p>
+        </div>
+        <div class="row">
+          <div class="col-lg-3 col-md-6 m-b-24"><div class="package-card" style="border-top:4px solid #1466b8;padding:24px;height:100%"><h3>Launch Store</h3><p>Storefront + admin, products, COD, shipping, WhatsApp orders, basic SEO, deploy &amp; training.</p><a href="https://wa.me/923044756078?text=Assalam%20o%20Alaikum%20Haseeb%2C%20Launch%20Store%20package%20chahiye" target="_blank">WhatsApp par baat karein</a></div></div>
+          <div class="col-lg-3 col-md-6 m-b-24"><div class="package-card featured" style="background:linear-gradient(135deg,#073763,#0b4f8c 35%,#2e8bc0 65%,#7fb3e0);color:#fff;padding:24px;height:100%"><h3>Growth Store</h3><p>Everything in Launch + coupons, moderated reviews, order tracking, blog, advanced SEO redirects &amp; monthly care start.</p><a style="color:#fff;font-weight:700" href="https://wa.me/923044756078?text=Assalam%20o%20Alaikum%20Haseeb%2C%20Growth%20Store%20package%20chahiye" target="_blank">WhatsApp par baat karein</a></div></div>
+          <div class="col-lg-3 col-md-6 m-b-24"><div class="package-card" style="border-top:4px solid #1466b8;padding:24px;height:100%"><h3>Custom App</h3><p>ASP.NET Core / Angular / React / Next.js business web app or API, database, roles, dashboards, Docker/Azure deploy.</p><a href="https://wa.me/923044756078?text=Assalam%20o%20Alaikum%20Haseeb%2C%20Custom%20App%20chahiye" target="_blank">WhatsApp par baat karein</a></div></div>
+          <div class="col-lg-3 col-md-6 m-b-24"><div class="package-card" style="border-top:4px solid #1466b8;padding:24px;height:100%"><h3>Mock Interview</h3><p><strong>PKR 2,000 / session</strong> — Frontend, Backend, DSA, OOP, Database, Behavioral. Written feedback + roadmap.</p><a href="/mock-lab/pricing">MockLab pricing dekhein</a></div></div>
+        </div>
       </div>
-    </div></div>
-    <div class="spacer" id="packages"><div class="container">
-      <h2 class="section-title text-center">Packages</h2>
-      <div class="row m-t-24">
-        <div class="col-md-3 m-b-24"><mat-card class="cardWithShadow package-card p-24 h-100"><h6 class="f-s-18 f-w-600">Launch Store</h6><p>Storefront + admin, products, COD/shipping, SEO basics, deploy and training.</p></mat-card></div>
-        <div class="col-md-3 m-b-24"><mat-card class="cardWithShadow package-card featured p-24 h-100"><h6 class="f-s-18 f-w-600">Growth Store</h6><p>Everything in Launch + coupons, reviews, tracking, WhatsApp notifications and redirects.</p></mat-card></div>
-        <div class="col-md-3 m-b-24"><mat-card class="cardWithShadow package-card p-24 h-100"><h6 class="f-s-18 f-w-600">Custom App</h6><p>ASP.NET Core / Angular / React / Next.js business app or API, scoped with you.</p></mat-card></div>
-        <div class="col-md-3 m-b-24"><mat-card class="cardWithShadow package-card p-24 h-100"><h6 class="f-s-18 f-w-600">Mock Interview</h6><p>PKR 2,000/session with written feedback and roadmap.</p><a routerLink="/mock-lab/pricing">Book MockLab</a></mat-card></div>
+    </div>
+    <div class="testimonials-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 col-sm-11">
+            <h2 class="section-title text-center">
+              {{ "LANDING.TESTIMONIALS_TITLE" | translate }}
+            </h2>
+          </div>
+        </div>
+
+        <!-- Desktop Grid View -->
+        <div class="testimonials-grid desktop-only">
+          <div class="row m-t-24">
+            @for(testimonial of translatedTestimonials; track testimonial.id) {
+              <div class="col-lg-4 col-sm-6">
+                <mat-card class="cardWithShadow testimonial-card">
+                  <mat-card-content>
+                    <div class="d-flex align-items-center">
+                      <picture>
+                        <source [srcset]="testimonial.imgSrc.replace('.png','.webp')" type="image/webp">
+                        <img [src]="testimonial.imgSrc"
+                             alt="profile"
+                             class="rounded-circle"
+                             width="40"
+                             height="40"
+                             loading="lazy"
+                             decoding="async" />
+                      </picture>
+                      <div class="m-l-12">
+                        <h6 class="f-s-16 f-w-600">
+                          {{ testimonial.name }}
+                        </h6>
+                        <span>{{ testimonial.subtextKey }}</span>
+                        <div class="rating-stars m-t-6">
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="m-t-24 f-s-14 m-b-0">
+                      {{ testimonial.translatedMessage }}
+                    </p>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Mobile Swiper -->
+        <div class="swiper testimonialsSwiper mobile-only">
+          <div class="swiper-wrapper">
+            @for(testimonial of translatedTestimonials; track testimonial.id) {
+              <div class="swiper-slide">
+                <mat-card class="cardWithShadow testimonial-card">
+                  <mat-card-content>
+                    <div class="d-flex align-items-center">
+                      <picture>
+                        <source [srcset]="testimonial.imgSrc.replace('.png','.webp')" type="image/webp">
+                        <img [src]="testimonial.imgSrc"
+                             alt="profile"
+                             class="rounded-circle"
+                             width="40"
+                             height="40"
+                             loading="lazy"
+                             decoding="async" />
+                      </picture>
+                      <div class="m-l-12">
+                        <h6 class="f-s-16 f-w-600">
+                          {{ testimonial.name }}
+                        </h6>
+                        <span>{{ testimonial.subtextKey }}</span>
+                        <div class="rating-stars m-t-6">
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                          <i-tabler name="star-filled" class="fill-warning icon-18"></i-tabler>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="m-t-24 f-s-14 m-b-0">
+                      {{ testimonial.translatedMessage }}
+                    </p>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+            }
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
       </div>
-      <p class="text-center">Payment 40/40/20 · Preview first, approve, then go live · <a href="mailto:haseebzahid908@gmail.com">haseebzahid908&#64;gmail.com</a> · <a href="https://www.linkedin.com/in/haseeb-zahid-dev/" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div></div>
+    </div>
+
     <!-- ------------------------------------------------------------------
     Features
     ------------------------------------------------------------------ -->
@@ -119,7 +282,7 @@
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-lg-6 col-sm-8">
-            <span class="text-primary text-uppercase  d-block text-center f-w-500">
+            <span class="text-primary text-uppercase d-block text-center f-w-500">
               {{ "LANDING.FEATURES_SUBTITLE" | translate }}
             </span>
             <h2 class="section-title text-center m-t-16">
@@ -130,26 +293,95 @@
 
         <!-- features -->
         <div class="row m-t-24">
-    @for(feature of translatedFeatures.slice(0, visibleFeatureCount); track feature.id) {
-       <div class="col-sm-4 col-lg-3 text-center feature-item">
-    <i-tabler [name]="feature.icon" class="icon-40 text-primary m-t-16"></i-tabler>
-    <h6 class="m-0 f-s-18 f-w-600 m-b-8 m-t-24">{{ feature.translatedTitle }}</h6>
-    <span class="f-s-14 m-b-24 d-block lh-base">{{ feature.translatedSubtext }}</span>
-  </div>
+          @for(feature of translatedFeatures.slice(0, visibleFeatureCount); track feature.id) {
+            <div class="col-sm-4 col-lg-3 text-center">
+              <i-tabler [name]="feature.icon" class="icon-40 text-primary m-t-16"></i-tabler>
+              <h6 class="m-0 f-s-18 f-w-600 m-b-8 m-t-24">
+                {{ feature.translatedTitle }}
+              </h6>
+              <span class="f-s-14 m-b-24 d-block lh-base">
+                {{ feature.translatedSubtext }}
+              </span>
+            </div>
           }
         </div>
-          <!-- View More Button (if needed) -->
-@if (translatedFeatures.length > initialFeatureCount) {
-  <div class="text-center m-t-16">
-    <button class="view-more-btn" (click)="toggleFeatures()">
-      {{ showAllFeatures ? ('LANDING.VIEW_LESS_feature' | translate) : ('LANDING.VIEW_MORE_feature' | translate) }}
-      <mat-icon>{{ showAllFeatures ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</mat-icon>
-    </button>
-  </div>
-}
 
+        @if (translatedFeatures.length > initialFeatureCount) {
+          <div class="text-center m-t-16">
+            <button class="view-more-btn" (click)="toggleFeatures()">
+              {{
+                showAllFeatures
+                  ? ('LANDING.VIEW_LESS_feature' | translate)
+                  : ('LANDING.VIEW_MORE_feature' | translate)
+              }}
+              <mat-icon>{{
+                showAllFeatures ? "keyboard_arrow_up" : "keyboard_arrow_down"
+              }}</mat-icon>
+            </button>
+          </div>
+        }
       </div>
     </div>
 
+    <!-- ------------------------------------------------------------------
+    Demo slider
+    ------------------------------------------------------------------ -->
+    <div class="bg-extra-light spacer">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 col-sm-11">
+            <h1 class="section-title text-primary textdesign text-center">
+              {{ "LANDING.DEMO_SLIDER" | translate }}
+            </h1>
+            <h2 class="section-titledis text-center">
+              {{ "LANDING.DEMO_SLIDERdis" | translate }}
+            </h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="dual-slider-section">
+        <div class="slider-row top-slider">
+          <picture>
+            <source srcset="assets/images/landingpage/background/slider-group0.webp" type="image/webp">
+            <img src="assets/images/landingpage/background/slider-group0.png" alt="slider1" loading="lazy" decoding="async">
+          </picture>
+          <picture>
+            <source srcset="assets/images/landingpage/background/slider-group0.webp" type="image/webp">
+            <img src="assets/images/landingpage/background/slider-group0.png" alt="slider1 duplicate" loading="lazy" decoding="async">
+          </picture>
+          <picture>
+            <source srcset="assets/images/landingpage/background/slider-group0.webp" type="image/webp">
+            <img src="assets/images/landingpage/background/slider-group0.png" alt="slider1 duplicate" loading="lazy" decoding="async">
+          </picture>
+          <picture>
+            <source srcset="assets/images/landingpage/background/slider-group0.webp" type="image/webp">
+            <img src="assets/images/landingpage/background/slider-group0.png" alt="slider1 duplicate" loading="lazy" decoding="async">
+          </picture>
+        </div>
+
+        <div class="slider-row bottom-slider">
+          <picture>
+            <source srcset="assets/images/landingpage/background/slider-group1.webp" type="image/webp">
+            <img src="assets/images/landingpage/background/slider-group1.png" alt="slider2" loading="lazy" decoding="async">
+          </picture>
+          <picture>
+            <source srcset="assets/images/landingpage/background/slider-group1.webp" type="image/webp">
+            <img src="assets/images/landingpage/background/slider-group1.png" alt="slider2 duplicate" loading="lazy" decoding="async">
+          </picture>
+          <picture>
+            <source srcset="assets/images/landingpage/background/slider-group1.webp" type="image/webp">
+            <img src="assets/images/landingpage/background/slider-group1.png" alt="slider2 duplicate" loading="lazy" decoding="async">
+          </picture>
+          <picture>
+            <source srcset="assets/images/landingpage/background/slider-group1.webp" type="image/webp">
+            <img src="assets/images/landingpage/background/slider-group1.png" alt="slider2 duplicate" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </div>
+    <!-- ------------------------------------------------------------------
+    End Demo slider
+    ------------------------------------------------------------------ -->
   </mat-sidenav-content>
 </mat-sidenav-container>

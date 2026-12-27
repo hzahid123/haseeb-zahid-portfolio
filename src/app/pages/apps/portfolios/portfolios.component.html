@@ -1,0 +1,73 @@
+<!-- Add a container div to prevent layout overflow -->
+<div class="portfolios-page-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-image-container-portfolios">
+      <div class="hero-content">
+        <mat-card class="shadow-none card-transparent bg-light-primary">
+          <mat-card-content class="p-32 p-b-0">
+            <div class="row justify-content-center">
+              <div class="col-sm-12 text-center">
+                <mat-card-title class="f-s-24 m-t-16 text-primary lh-24 m-b-24">
+                  <h1>Our Portfolio</h1>
+                </mat-card-title>
+                <mat-card-subtitle class="text-white">
+                  <h4 class="service-title-dis">
+                    Showcase of our innovative projects and technical achievements
+                  </h4>
+                </mat-card-subtitle>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Grid -->
+  <div class="container">
+    <div class="row g-4">
+      @for (portfolio of portfolios; track portfolio.id) {
+        <div class="col-sm-6 col-lg-4">
+          <mat-card
+            class="cardWithShadow position-relative card-hover cursor-pointer h-100"
+            (click)="viewPortfolioDetails(portfolio.id)"
+          >
+            <div class="image-container rounded">
+              <picture>
+                <source
+                  [srcset]="toWebp(portfolio.imgSrc)"
+                  type="image/webp"
+                />
+                <img
+                  mat-card-image
+                  [src]="portfolio.imgSrc"
+                  alt="{{ portfolio.title }}"
+                  class="uniform-image w-100"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+            <mat-card-content>
+              <mat-card-title
+                class="mat-headline-6 m-t-10 fw-bold"
+              >
+                {{ portfolio.title }}
+              </mat-card-title>
+              <p class="f-s-14 m-t-8">
+                {{ portfolio.description }}
+              </p>
+              <button
+                mat-button
+                class="b-1 border-secondary text-secondary m-t-16"
+              >
+                View Project
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      }
+    </div>
+  </div>
+</div>

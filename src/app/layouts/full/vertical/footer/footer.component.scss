@@ -35,7 +35,15 @@
             transition: color 0.3s ease;
 
             &:hover {
-              color: #0074BA;
+              color: #0b4f8c;
+            }
+          }
+        }
+
+        &.subscribe {
+          .subscribe-form {
+            .mat-form-field {
+              width: 100%;
             }
           }
         }
@@ -50,11 +58,11 @@
 
       a {
         font-size: 20px;
-        color: #0074BA;
+          color: #0b4f8c;
         transition: color 0.3s;
 
         &:hover {
-          color: #005a94;
+          color: #5b595a;
         }
       }
     }
@@ -81,6 +89,20 @@
 
     ul {
       padding-right: 0;
+    }
+
+    .mat-form-field {
+      direction: rtl;
+      text-align: right;
+
+      .mat-form-field-infix {
+        text-align: right;
+      }
+
+      .mat-form-field-suffix {
+        left: 0;
+        right: auto;
+      }
     }
   }
 }

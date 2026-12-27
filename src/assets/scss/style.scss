@@ -1,4 +1,6 @@
 @use "sass:map";
+
+
 @use "@angular/material" as mat;
 
 @use "themecolors/blue_theme";
@@ -41,7 +43,7 @@
 // RTL Theme
 @use "rtl/rtl";
 
-
+@import "aos/dist/aos.css";
 .hide-on-mobile {
   display: block;
 

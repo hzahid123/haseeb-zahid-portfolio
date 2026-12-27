@@ -1,6 +1,10 @@
 html.blue_theme {
-  --mat-sys-primary: rgb(93, 135, 255);
-  --mat-sys-primary-fixed-dim: rgb(93, 135, 255, 0.15);
-  --mat-sys-secondary: rgb(68, 183, 247);
-  --mat-sys-secondary-fixed-dim: rgb(68, 183, 247, 0.15);
+  --mat-sys-primary: #0b4f8c;
+  --mat-sys-primary-fixed-dim: rgba(20, 102, 184, 0.15);
+  --mat-sys-secondary: #2e8bc0;
+  --mat-sys-secondary-fixed-dim: rgba(46, 139, 192, 0.15);
+  --metallic-blue: #0b4f8c;
+  --metallic-blue-2: #1466b8;
+  --metallic-blue-3: #2e8bc0;
+  --metallic-sheen: linear-gradient(135deg, #073763 0%, #0b4f8c 35%, #2e8bc0 65%, #7fb3e0 100%);
 }

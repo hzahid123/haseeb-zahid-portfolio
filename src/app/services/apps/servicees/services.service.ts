@@ -19,7 +19,7 @@ export class ServicesService {
     return this.servicesList().find(service => service.id === id);
   }
 
-  getFeaturedServices(): Service[] {
-    return this.servicesList().filter(service => service.featured);
-  }
+  // getFeaturedServices(): Service[] {
+  //   return this.servicesList().filter(service => service.featured);
+  // }
 }

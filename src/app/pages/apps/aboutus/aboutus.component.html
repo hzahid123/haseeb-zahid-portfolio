@@ -1,149 +1,202 @@
 <mat-card class="cardWithShadow">
-  <!-- Hero Section - Completely Redesigned -->
- <!-- Enhanced Hero Section with 3 Decades Message and Animated Picture -->
-<!-- Enhanced Hero Section with Team Showcase -->
-<div class="hero-section">
-  <div class="hero-image-container-aboutus">
-    <div class="hero-content">
-      
-      <!-- Hero Title -->
-      <h1 class="hero-title">
-        Haseeb Zahid
-      </h1>
-      
-      
-      <!-- Experience Badge -->
-      <div class="experience-badge">
-        <span class="glitter-text zoom-effect">BSCS · UET Lahore</span> — Software Engineer
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-image-container-aboutus" [ngStyle]="{ 'background-image': 'url(' + service.imgSrc + ')' }">
+      <div class="hero-content" data-aos="fade-up">
+        <mat-card class="card-transparent overflow-hidden" style="margin-top: 30px">
+          <mat-card-content class="p-32 p-b-0">
+            <div class="row justify-content-between">
+              <div class="col-sm-12">
+                <mat-card-title class="f-s-24 m-t-16 lh-24 m-b-24">About Us</mat-card-title>
+                <mat-card-subtitle class="f-s-16 m-t-16 lh-24 m-b-24" style="color: white">
+                  <div class="floating-card-content">
+                    <h1 class="service-title-dis" style="
+                        color: rgb(248, 248, 247);
+                        font-size: clamp(1.5rem, 3vw, 3rem);
+                        line-height: 1.3;
+                        margin: 0.5em 0;
+                      ">
+                      {{ service.headingdata }}
+                    </h1>
+                    <h4 class="service-title" style="color: rgb(248, 248, 247)">
+                      {{ service.description }}
+                    </h4>
+                    <button mat-flat-button style="margin-top: 20px">
+                      {{ service.btndiscription }}
+                    </button>
+                  </div>
+                </mat-card-subtitle>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
       </div>
-
-      <!-- Team Showcase -->
-      <div class="team-showcase">
-        
-        <!-- Founder - Zahid -->
-        <div class="team-member founder">
-          <div class="hero-image-wrapper">
-            <img 
-              src="/assets/images/projects/bloom-home.jpg" 
-              alt="Bloom Baby live store built by Haseeb Zahid" 
-              class="hero-image"
-              loading="lazy"
-            >
-          </div>
-          <div class="member-role">Bloom Baby — Live Store</div>
-        </div>
-
-        <!-- Manager 1 - Tariq -->
-        <div class="team-member manager">
-          <div class="hero-image-wrapper">
-            <img 
-              src="/assets/images/projects/mocklab.jpg" 
-              alt="MockLab / admin by Haseeb Zahid" 
-              class="hero-image"
-              loading="lazy"
-            >
-          </div>
-          <div class="member-role">MockLab — Mock Interviews</div>
-        </div>
-
-        <!-- Manager 2 - Tariq -->
-        <div class="team-member manager">
-          <div class="hero-image-wrapper">
-            <img 
-              src="/assets/images/projects/bloom-admin.jpg" 
-              alt="MockLab / admin by Haseeb Zahid" 
-              class="hero-image"
-              loading="lazy"
-            >
-          </div>
-          <div class="member-role">Store Admin I Build</div>
-        </div>
-
-      </div>
-
-      <!-- Call to Action -->
-      <div class="hero-cta-section">
-        <button mat-flat-button class="hero-cta-button floating-animation">
-          Let's Talk on WhatsApp
-        </button>
-      </div>
-
     </div>
   </div>
-</div>
 
-  <!-- Main Content Section -->
-  <div class="content-section">
-    <div class="margins">
-      <!-- Content Row (without video) -->
-      <!-- <div class="content-row">
-        <div class="content-column">
-          <h1 class="service-main-title">
-            <span class="first-letter">{{ service.content.title.substring(0, 3) }}</span>
-            <span class="text-primary">{{ service.content.title.substring(3) }}</span>
-          </h1>
-          <div class="overview-paragraphs">
-            <p>{{ service.content.paragraphs[0] }}</p>
-            <p>{{ service.content.paragraphs[1] }}</p>
-          </div>
-        </div>
-      </div> -->
+   
+  <!-- Main Content -->
+  <div class="row align-items-start margins">
+    <div class="col-md-12 content-column">
+      <h1 class="service-main-title">
+        <span class="first-letter">{{ service.content.title.substring(0, 3) }}</span>
+        <span class="text-primary">&nbsp;{{ ' ' + service.content.title.substring(3) }}</span>
+      </h1>
+      <div class="overview-paragraphs">
+        <p>{{ service.content.paragraphs[0] }}</p>
+        <p>{{ service.content.paragraphs[1] }}</p>
+      </div>
+    </div>
+  </div>
 
-      @if(service) {
-      <!-- <div class="mission-section">
+  <!-- Mission Section -->
+  <mat-card class="cardWithShadow margins">
+    <mat-card-content class="p-24">
+      <div class="mission-section">
         <div class="mission-container">
-          <h1 class="mission-heading">
-            <span>Our </span>
-            <span class="text-primary">Mission</span>
-          </h1>
-          <mat-card class="mission-card">
-            <mat-card-content>
-              <p class="mission-text">
-                {{ service.mission.description }}
-              </p>
-            </mat-card-content>
-          </mat-card>
+      <h1 class="mission-heading text-primary">
+  <span style="color: black">Our </span>Mission
+</h1>
+
+<mat-card class="mission-card">
+  <mat-card-content>
+    <p class="mission-text">
+      To empower businesses through innovation...
+    </p>
+  </mat-card-content>
+</mat-card>
+
+
         </div>
       </div>
 
       <div class="mission-section">
         <div class="mission-container">
-          <h1 class="mission-heading">
-            <span>Our </span>
-            <span class="text-primary">Vision</span>
+          <h1 class="mission-heading text-primary">
+            <span style="color: black">Our </span>Vision
           </h1>
-          <mat-card class="mission-card">
+          <mat-card class="mission-card card-transparent">
             <mat-card-content>
               <p class="mission-text">
-                {{ service.vision.description }}
+                To redefine the digital landscape by creating future-ready
+                solutions that connect businesses with opportunities and people
+                with possibilities.
               </p>
             </mat-card-content>
           </mat-card>
         </div>
-      </div> -->
+      </div>
 
-
-      <!-- Values Section - Updated without swiper -->
+      <!-- Values Section -->
       <div class="values-section">
         <div class="values-header">
-          <h2 class="section-title">OUR VALUES</h2>
-          <h3 class="section-subtitle">What Sets Us Apart</h3>
+          <h2 class="section-title text-primary">OUR VALUES</h2>
+          <h3 class="section-subtitle">Driven by Purpose. Guided by Principles.</h3>
         </div>
 
         <div class="values-container">
-          <!-- Grid View for both desktop and mobile -->
-          <div class="values-grid">
-            <mat-card class="value-card" *ngFor="let value of service.values">
+          <!-- Desktop Grid -->
+          <div class="values-grid desktop-only">
+            <mat-card class="value-card" >
               <mat-card-content>
-                <div class="value-icon" [ngClass]="value.iconClass"></div>
-                <h4 class="value-title">{{ value.title }}</h4>
-                <p class="value-description">{{ value.description }}</p>
+                <mat-icon class="value-icon text-primary">rocket_launch</mat-icon>
+                <h4 class="value-title">Innovation First</h4>
+                <p class="value-description">
+                  We embrace change, experiment boldly, and stay ahead of the
+                  curve.
+                </p>
+              </mat-card-content>
+            </mat-card>
+
+            <mat-card class="value-card">
+              <mat-card-content>
+                <mat-icon class="value-icon text-primary">handshake</mat-icon>
+                <h4 class="value-title">Collaboration</h4>
+                <p class="value-description">
+                  Strong partnerships and teamwork fuel everything we do.
+                </p>
+              </mat-card-content>
+            </mat-card>
+
+            <mat-card class="value-card">
+              <mat-card-content>
+                <mat-icon class="value-icon text-primary">star</mat-icon>
+                <h4 class="value-title">Excellence</h4>
+                <p class="value-description">
+                  We deliver beyond expectations, setting new standards of
+                  quality.
+                </p>
+              </mat-card-content>
+            </mat-card>
+
+            <mat-card class="value-card">
+              <mat-card-content>
+                <mat-icon class="value-icon text-primary">visibility</mat-icon>
+                <h4 class="value-title">Transparency</h4>
+                <p class="value-description">
+                  Honesty and clarity guide our every interaction.
+                </p>
               </mat-card-content>
             </mat-card>
           </div>
+
+          <!-- Mobile Swiper -->
+          <div class="swiper valuesSwiper mobile-only" style="width: 100%; height: 100%">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <mat-card class="value-card">
+                  <mat-card-content>
+                    <mat-icon class="value-icon text-primary">rocket_launch</mat-icon>
+                    <h4 class="value-title">Innovation First</h4>
+                    <p class="value-description">
+                      We embrace change, experiment boldly, and stay ahead of
+                      the curve.
+                    </p>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+
+              <div class="swiper-slide">
+                <mat-card class="value-card">
+                  <mat-card-content>
+                    <mat-icon class="value-icon text-primary">handshake</mat-icon>
+                    <h4 class="value-title">Collaboration</h4>
+                    <p class="value-description">
+                      Strong partnerships and teamwork fuel everything we do.
+                    </p>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+
+              <div class="swiper-slide">
+                <mat-card class="value-card">
+                  <mat-card-content>
+                    <mat-icon class="value-icon text-primary">star</mat-icon>
+                    <h4 class="value-title">Excellence</h4>
+                    <p class="value-description">
+                      We deliver beyond expectations, setting new standards of
+                      quality.
+                    </p>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+
+              <div class="swiper-slide">
+                <mat-card class="value-card">
+                  <mat-card-content>
+                    <mat-icon class="value-icon text-primary">visibility</mat-icon>
+                    <h4 class="value-title">Transparency</h4>
+                    <p class="value-description">
+                      Honesty and clarity guide our every interaction.
+                    </p>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
         </div>
       </div>
-      }
-    </div>
-  </div>
+    </mat-card-content>
+  </mat-card>
 </mat-card>

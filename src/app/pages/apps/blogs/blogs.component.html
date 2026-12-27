@@ -1,0 +1,74 @@
+<div class="blog-wrapper">
+  <div class="row">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-image-container">
+        <div class="hero-content">
+          <mat-card class="shadow-none bg-light-primary overflow-hidden">
+            <mat-card-content class="p-32 p-b-0">
+              <div class="row justify-content-between">
+                <div class="col-sm-6">
+                  <mat-card-title class="f-s-24 m-t-16 lh-24 m-b-24">
+                    <h1 class="text-primary">How We Deliver</h1>
+                  </mat-card-title>
+                  <mat-card-subtitle
+                    class="f-s-16 m-t-16 lh-24 m-b-24"
+                    style="color: white"
+                  >
+                    Welcome to our learning center where we discuss technical
+                    topics and industry insights in simple terms for you.
+                  </mat-card-subtitle>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Cards -->
+    @for(blogPost of blogService.getBlog(); track blogPost.user) {
+      <div class="col-sm-6 col-lg-4">
+        <mat-card
+          class="cardWithShadow position-relative card-hover cursor-pointer"
+          (click)="selectBlog(blogPost.id)"
+        >
+          <!-- Optimized Image with WebP + fallback -->
+          <!-- <picture>
+            <source
+              [srcset]="blogPost.imgSrc.replace('.png', '.webp').replace('.jpg', '.webp')"
+              type="image/webp"
+            />
+            <img
+              mat-card-image
+              [src]="blogPost.imgSrc"
+              alt="{{ blogPost.title }}"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture> -->
+              <img
+  mat-card-image
+  [src]="toWebp(blogPost?.imgSrc)"
+  [alt]="blogPost?.title"
+  class="responsive-image"
+  loading="lazy"
+  decoding="async"
+/>
+
+          <mat-card-content>
+            <mat-card-title
+              class="mat-headline-6 m-t-10"
+              style="font-size: large; font-weight: bold;"
+            >
+              {{ blogPost.title }}
+            </mat-card-title>
+            <button mat-button class="b-1 border-secondary text-secondary m-t-4">
+              Read more
+            </button>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    }
+  </div>
+</div>

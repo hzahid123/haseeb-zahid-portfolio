@@ -1,17 +1,14 @@
 @use "../variables" as *;
 @import 'swiper/swiper-bundle.css';
 
-
-
 .textdesign {
   font-size: 20px;
   font-weight: bold;
-  font-family: 'Arial Black', Gadget, sans-serif; // Arial Black with fallbacks
+  font-family: 'Arial Black', Gadget, sans-serif;
   line-height: 1.6;
   letter-spacing: 0.5px;
   margin-bottom: 16px;
 
-  // Mobile responsiveness
   @media (max-width: 768px) {
     font-size: 15px;
     font-weight: 600;
@@ -19,71 +16,81 @@
   }
 }
 
-
 .demos-dd {
   max-width: $boxedWidth !important;
 }
+
 .uniform-image {
   width: 100%;
   height: 100%;
-  // object-fit: cover; /* This will crop images to fit */
-  object-position: center; /* Center the image in the container */
-    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* Slower, smoother zoom */
-
+  object-position: center;
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-
-.container{
- max-width: max-content;  
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 15px;
   position: relative;
   z-index: 1;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* CSS Styles */
+/* Services and Demos Sections */
 .services-section, .demos-section {
   padding: 40px 0;
   max-width: 1400px;
   margin: 0 auto;
-  
 }
 
-
+/* Cards Grid: 4 Desktop, 2 Mobile */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(4, 300px);
-  gap: 20px;
-  padding: 0 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 20px;
   justify-content: center;
+  max-width: 1320px;
+  margin: 0 auto;
 }
 
+/* Professional Card Styles */
 .service-card, .demo-card {
   display: block;
-  width: 300px;
-  height: 280px; /* Reduced from 300px for better proportions */
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
+  width: 100%;
+  height: 280px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  position: relative; /* For better hover layering */
+  position: relative;
+  transform-origin: center;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(160, 40, 100, 0) 0%, rgba(160, 40, 100, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
 }
 
 .img-container {
@@ -91,131 +98,217 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
 }
 
-// .card-image {
-//   width: 100%;
-//   height: 100%;
-//   object-fit: cover;
-//   transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* Slower, smoother zoom */
-// }
-
-/* Enhanced hover effect */
-.service-card:hover, 
+/* Premium Hover Effect */
+.service-card:hover,
 .demo-card:hover {
-  transform: translateY(-8px); /* More pronounced lift */
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 24px 48px rgba(160, 40, 100, 0.3);
+  
+  &::before {
+    opacity: 1;
+  }
+  
+  &::after {
+    opacity: 1;
+  }
+  
+  .img-container::after {
+    opacity: 1;
+  }
 }
 
-.service-card:hover .card-image, 
-.demo-card:hover .card-image {
-  transform: scale(1.1); /* Subtler zoom */
+.service-card:hover .uniform-image,
+.demo-card:hover .uniform-image {
+  transform: scale(1.15) rotate(2deg);
 }
 
-/* Title with improved hover state */
+/* Animated Title */
 .card-title {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 2;
-  transition: all 0.3s ease;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 3;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .service-card:hover .card-title,
 .demo-card:hover .card-title {
-  transform: translateY(-5px); /* Title lifts with card */
+  transform: translateY(-8px);
 }
 
 .title-text {
-  background-color: #0000001a ;               backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: white;
-  padding: 8px 16px; /* Slightly more horizontal padding */
-  border-radius: 4px;
+  padding: 12px 20px;
+  border-radius: 8px;
   font-size: 18px;
-  font-weight: bold;
   font-weight: 600;
   display: inline-block;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
 }
 
 .service-card:hover .title-text,
 .demo-card:hover .title-text {
-  background-color: #1466b8; /* Slightly lighter on hover */
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(135deg, #1466b8, #d63384);
+  box-shadow: 0 8px 24px rgba(160, 40, 100, 0.5);
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.3);
+  
+  &::before {
+    left: 100%;
+  }
 }
 
+/* Professional Button */
 .view-more-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
-  border-radius: 50px; /* Fully rounded edges */
-  background-color: #8681811a ;               backdrop-filter: blur(10px);
+  padding: 16px 32px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, rgba(160, 40, 100, 0.1), rgba(160, 40, 100, 0.05));
+  backdrop-filter: blur(10px);
   font-weight: 600;
   font-size: 16px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: none;
+  letter-spacing: 1px;
+  border: 2px solid rgba(160, 40, 100, 0.2);
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  min-width: 220px; /* Ensures consistent width */
-  
-  &:hover {
-    background-color: #1466b8; /* Slightly lighter on hover */
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  min-width: 240px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1466b8, #d63384);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+    z-index: -1;
   }
-  
+
+  &:hover::before {
+    width: 400px;
+    height: 400px;
+  }
+
+  &:hover {
+    color: white;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 32px rgba(160, 40, 100, 0.4);
+    border-color: #1466b8;
+  }
+
   &:active {
-    transform: translateY(0);
+    transform: translateY(-2px) scale(1.02);
   }
 }
 
 .btn-icon {
-  margin-left: 8px;
-  font-size: 20px;
-  height: 20px;
-  width: 20px;
-  transition: transform 0.3s ease;
+  margin-left: 10px;
+  font-size: 22px;
+  height: 22px;
+  width: 22px;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .view-more-btn:hover .btn-icon {
-  transform: translateY(2px);
+  transform: translateY(4px);
+  animation: arrowBounce 0.8s ease infinite;
 }
 
-/* Responsive adjustments */
+@keyframes arrowBounce {
+  0%, 100% { transform: translateY(4px); }
+  50% { transform: translateY(8px); }
+}
+
+/* Responsive: 3 columns */
 @media (max-width: 1399px) {
   .cards-grid {
-    grid-template-columns: repeat(3, 300px);
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1000px;
   }
 }
 
+/* Responsive: 2 columns */
 @media (max-width: 1099px) {
   .cards-grid {
-    grid-template-columns: repeat(2, 300px);
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 680px;
   }
 }
 
+/* Mobile: 2 columns */
 @media (max-width: 767px) {
   .cards-grid {
-    grid-template-columns: 300px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .service-card, .demo-card {
+    height: 200px;
+    border-radius: 12px;
+  }
+
+  .title-text {
+    font-size: 14px;
+    padding: 8px 14px;
   }
   
-  .service-card, .demo-card {
-    height: 260px; /* Slightly shorter on mobile */
+  .card-title {
+    top: 12px;
+    left: 12px;
+    right: 12px;
   }
 }
 
+@media (max-width: 480px) {
+  .service-card, .demo-card {
+    height: 180px;
+  }
 
-
-
-
-
-
-
-
+  .title-text {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
 
 
 
@@ -852,10 +945,7 @@ body.rtl {
   }
 }
 
-/* metallic-blue primary (Haseeb services) */
+/* metallic-blue primary (Haseeb Zahid personal services) */
 :root{--metallic-blue:#0b4f8c;--metallic-blue-2:#1466b8;--metallic-blue-3:#2e8bc0;--metallic-sheen:linear-gradient(135deg,#073763 0%,#0b4f8c 35%,#2e8bc0 65%,#7fb3e0 100%);}
 .bg-primary,.btn-custom,.view-more-btn{background:var(--metallic-sheen)!important;color:#fff!important;border-color:transparent!important;}
 .text-primary{color:var(--metallic-blue-2)!important;}
-.service-card,.demo-card,.proof-card,.package-card{border-top:4px solid var(--metallic-blue-2);}
-.package-card.featured{background:var(--metallic-sheen);color:#fff;}
-.package-card.featured *{color:#fff!important;}
