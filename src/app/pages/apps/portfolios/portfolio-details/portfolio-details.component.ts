@@ -129,12 +129,12 @@ toWebp(path: string | null | undefined): string | null {
 
 downloadPDF() {
   const pdfMap: { [key: number]: string } = {
-    1: '/assets/project_pdf/jugaro_ecommerce_portfolio.pdf',
-    2: '/assets/project_pdf/project1.pdf',
-    3: '/assets/project_pdf/desktop_apps_portfolio.pdf',
-    4: '/assets/project_pdf/project2.pdf',
-    5: '/assets/project_pdf/nutritionist_portfolio.pdf',
-    6: '/assets/project_pdf/wordpress_portfolio.pdf'
+    1: 'https://raw.githubusercontent.com/hzahid123/haseeb-zahid-portfolio/main/src/assets/project_pdf/jugaro_ecommerce_portfolio.pdf',
+    2: 'https://raw.githubusercontent.com/hzahid123/haseeb-zahid-portfolio/main/src/assets/project_pdf/project1.pdf',
+    3: 'https://raw.githubusercontent.com/hzahid123/haseeb-zahid-portfolio/main/src/assets/project_pdf/desktop_apps_portfolio.pdf',
+    4: 'https://raw.githubusercontent.com/hzahid123/haseeb-zahid-portfolio/main/src/assets/project_pdf/project2.pdf',
+    5: 'https://raw.githubusercontent.com/hzahid123/haseeb-zahid-portfolio/main/src/assets/project_pdf/nutritionist_portfolio.pdf',
+    6: 'https://raw.githubusercontent.com/hzahid123/haseeb-zahid-portfolio/main/src/assets/project_pdf/wordpress_portfolio.pdf'
   };
 
   const pdfPath = pdfMap[this.portfolioId];
