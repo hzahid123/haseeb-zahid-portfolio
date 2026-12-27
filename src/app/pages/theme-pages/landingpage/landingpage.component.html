@@ -79,6 +79,39 @@
     End Template
     ------------------------------------------------------------------ -->
 
+
+    <div class="spacer" id="services"><div class="container">
+      <div class="text-center m-t-30 m-b-32"><span class="bg-primary p-8 rounded-pill text-white f-w-600 p-x-10">MY SERVICES</span>
+      <h2 class="m-t-16">Personal services by Haseeb Zahid — no agency</h2></div>
+      <div class="row m-t-24">
+        @for(feature of translatedFeatures.slice(0,8); track feature.id) {
+          <div class="col-sm-6 col-lg-3 m-b-24"><mat-card class="cardWithShadow service-card p-24 h-100">
+            <i-tabler [name]="feature.icon" class="icon-40 text-primary"></i-tabler>
+            <h6 class="f-s-18 f-w-600 m-t-16">{{feature.translatedTitle}}</h6>
+            <p class="f-s-14 lh-base">{{feature.translatedSubtext}}</p></mat-card></div>
+        }
+      </div>
+      <div class="text-center m-t-16"><a mat-flat-button class="btn-custom" href="https://wa.me/923044756078" target="_blank" rel="noopener">WhatsApp +92 304 4756078</a>
+      <a mat-stroked-button class="m-l-8" routerLink="/mock-lab">MockLab — Mock Interviews</a></div>
+    </div></div>
+    <div class="spacer" id="proof"><div class="container">
+      <h2 class="section-title text-center">Proof, not promises — open the live work</h2>
+      <div class="row m-t-24">
+        <div class="col-md-4 m-b-24"><mat-card class="cardWithShadow proof-card p-24 h-100"><h6 class="f-s-18 f-w-600">Bloom Baby</h6><p>Live e-commerce store + admin, COD, shipping, coupons, reviews and order tracking.</p><a href="https://bloombaby.space" target="_blank" rel="noopener">bloombaby.space</a></mat-card></div>
+        <div class="col-md-4 m-b-24"><mat-card class="cardWithShadow proof-card p-24 h-100"><h6 class="f-s-18 f-w-600">AI Signal</h6><p>Astro AI/tech news site with private admin for manual article writing.</p><a href="https://ai-signal-public.pages.dev" target="_blank" rel="noopener">ai-signal-public.pages.dev</a></mat-card></div>
+        <div class="col-md-4 m-b-24"><mat-card class="cardWithShadow proof-card p-24 h-100"><h6 class="f-s-18 f-w-600">MockLab</h6><p>Mock interviews, written feedback and roadmap — PKR 2,000/session.</p><a routerLink="/mock-lab">Open MockLab pages</a> · <a href="https://mocklab-haseeb.vercel.app" target="_blank" rel="noopener">Live MockLab</a></mat-card></div>
+      </div>
+    </div></div>
+    <div class="spacer" id="packages"><div class="container">
+      <h2 class="section-title text-center">Packages</h2>
+      <div class="row m-t-24">
+        <div class="col-md-3 m-b-24"><mat-card class="cardWithShadow package-card p-24 h-100"><h6 class="f-s-18 f-w-600">Launch Store</h6><p>Storefront + admin, products, COD/shipping, SEO basics, deploy and training.</p></mat-card></div>
+        <div class="col-md-3 m-b-24"><mat-card class="cardWithShadow package-card featured p-24 h-100"><h6 class="f-s-18 f-w-600">Growth Store</h6><p>Everything in Launch + coupons, reviews, tracking, WhatsApp notifications and redirects.</p></mat-card></div>
+        <div class="col-md-3 m-b-24"><mat-card class="cardWithShadow package-card p-24 h-100"><h6 class="f-s-18 f-w-600">Custom App</h6><p>ASP.NET Core / Angular / React / Next.js business app or API, scoped with you.</p></mat-card></div>
+        <div class="col-md-3 m-b-24"><mat-card class="cardWithShadow package-card p-24 h-100"><h6 class="f-s-18 f-w-600">Mock Interview</h6><p>PKR 2,000/session with written feedback and roadmap.</p><a routerLink="/mock-lab/pricing">Book MockLab</a></mat-card></div>
+      </div>
+      <p class="text-center">Payment 40/40/20 · Preview first, approve, then go live · <a href="mailto:haseebzahid908@gmail.com">haseebzahid908&#64;gmail.com</a> · <a href="https://www.linkedin.com/in/haseeb-zahid-dev/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div></div>
     <!-- ------------------------------------------------------------------
     Features
     ------------------------------------------------------------------ -->
