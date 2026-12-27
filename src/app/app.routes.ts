@@ -36,13 +36,14 @@ export const routes: Routes = [
           ),
       },
     
-      {
-        path: 'mock-lab',
+      ...['', 'tracks', 'how-it-works', 'pricing', 'faq'].map((section) => ({
+        path: section ? `mock-lab/${section}` : 'mock-lab',
+        data: { section: section || 'overview' },
         loadComponent: () =>
           import('./pages/mocklab/mocklab.component').then(
             (m) => m.MocklabComponent
           ),
-      },
+      })),
       {
         path: 'landingpage',
         loadChildren: () =>

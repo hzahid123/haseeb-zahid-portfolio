@@ -1,75 +1,59 @@
-<mat-sidenav-container>
-  <mat-sidenav-content>
-    <div class="video-banner-section position-relative overflow-hidden">
-      <div class="video-background-wrapper">
-        <video autoplay muted loop playsinline class="video-background">
-          <source src="https://raw.githubusercontent.com/hzahid123/najoom-al-dera/main/src/assets/images/landingpage/1.webm" type="video/webm">
-        </video>
-      </div>
-      <div class="container position-relative z-index-1">
-        <div class="row">
-          <div class="col-lg-6 d-flex align-items-center">
-            <div class="video-banner-content">
-              <span class="f-s-16 f-w-600 m-b-16 d-flex align-items-center">
-                <i-tabler name="rocket" class="text-secondary m-r-8"></i-tabler>
-                MockLab by Haseeb Zahid — PKR 2,000 / session
-              </span>
-              <h1 class="banner-title m-0">Mock <span class="text-primary">Interviews</span> That Get You Ready</h1>
-              <p class="f-s-18 p-y-24 m-t-12 m-0 banner-subtitle">
-                I take mock interviews for fresh graduates and job switchers targeting Pakistani software houses and remote roles.
-                Real questions, real pressure, then written feedback and a roadmap — so your real interview is not your first interview.
-              </p>
-              <div class="m-t-24 hstack">
-                <a mat-flat-button href="https://mocklab-haseeb.vercel.app" target="_blank" rel="noopener" class="btn-custom">Open MockLab — Book a Session</a>
-                <a mat-flat-button href="https://wa.me/923044756078?text=Assalamualaikum%20Haseeb%2C%20mujhe%20MockLab%20mock%20interview%20book%20karna%20hai" target="_blank" rel="noopener" class="btn-custom">Book on WhatsApp</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<mat-sidenav-container><mat-sidenav-content>
+<div class="video-banner-section position-relative overflow-hidden">
+ <div class="video-background-wrapper"><video autoplay muted loop playsinline class="video-background"><source src="https://raw.githubusercontent.com/hzahid123/najoom-al-dera/main/src/assets/images/landingpage/1.webm" type="video/webm"></video></div>
+ <div class="container position-relative z-index-1"><div class="row"><div class="col-lg-7 d-flex align-items-center"><div class="video-banner-content">
+  <span class="f-s-16 f-w-600 m-b-16 d-flex align-items-center"><i-tabler name="rocket" class="text-secondary m-r-8"></i-tabler>MockLab by Haseeb Zahid — PKR 2,000 / session</span>
+  <h1 class="banner-title m-0">Mock <span class="text-primary">Interviews</span> That Get You Ready</h1>
+  <p class="f-s-18 p-y-24 m-t-12 m-0 banner-subtitle">I take mock interviews for fresh graduates and job switchers targeting Pakistani software houses and remote roles. Real questions, real pressure, then written feedback and a roadmap — so your real interview is not your first interview.</p>
+  <div class="m-t-24 hstack">
+   <a mat-flat-button routerLink="/mock-lab/pricing" class="btn-custom">Book a Session — PKR 2,000</a>
+   <a mat-flat-button href="https://mocklab-haseeb.vercel.app" target="_blank" rel="noopener" class="btn-custom">Open MockLab Site</a>
+  </div>
+ </div></div></div></div>
+</div>
 
-    <div class="spacer">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-6 col-sm-8">
-            <span class="text-primary text-uppercase d-block text-center f-w-500">MOCKLAB TRACKS</span>
-            <h2 class="section-title text-center m-t-16">Choose Your Interview Track</h2>
-          </div>
-        </div>
-        <div class="row m-t-24">
-          @for(track of tracks; track track.title) {
-            <div class="col-sm-4 col-lg-4 text-center feature-item">
-              <i-tabler [name]="track.icon" class="icon-40 text-primary m-t-16"></i-tabler>
-              <h6 class="m-0 f-s-18 f-w-600 m-b-8 m-t-24">{{ track.title }}</h6>
-              <span class="f-s-14 m-b-24 d-block lh-base">{{ track.text }}</span>
-            </div>
-          }
-        </div>
-      </div>
-    </div>
+<nav class="mocklab-nav">@for(n of nav; track n.path){<a [routerLink]="n.path" [class.active]="(section==='overview'&&n.path==='/mock-lab')||n.path.endsWith(section)">{{n.label}}</a>}</nav>
 
-    <div class="spacer values-section">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-6 col-sm-8">
-            <span class="text-primary text-uppercase d-block text-center f-w-500">HOW IT WORKS</span>
-            <h2 class="section-title text-center m-t-16">Book. Interview. Feedback. Roadmap.</h2>
-          </div>
-        </div>
-        <div class="row m-t-24">
-          @for(step of steps; track step.title) {
-            <div class="col-sm-6 col-lg-3 text-center feature-item">
-              <i-tabler [name]="step.icon" class="icon-40 text-primary m-t-16"></i-tabler>
-              <h6 class="m-0 f-s-18 f-w-600 m-b-8 m-t-24">{{ step.title }}</h6>
-              <span class="f-s-14 m-b-24 d-block lh-base">{{ step.text }}</span>
-            </div>
-          }
-        </div>
-        <div class="text-center m-t-24">
-          <a mat-flat-button href="https://mocklab-haseeb.vercel.app" target="_blank" rel="noopener" class="btn-custom">Visit MockLab: mocklab-haseeb.vercel.app</a>
-        </div>
-      </div>
-    </div>
-  </mat-sidenav-content>
-</mat-sidenav-container>
+@if(section==='overview'||section==='tracks'){
+<div class="spacer"><div class="container">
+ <div class="row justify-content-center"><div class="col-lg-6 col-sm-8"><span class="text-primary text-uppercase d-block text-center f-w-500">MOCKLAB TRACKS</span><h2 class="section-title text-center m-t-16">Choose Your Interview Track</h2></div></div>
+ <div class="row m-t-24">@for(track of tracks; track track.title){<div class="col-sm-4 col-lg-4 text-center feature-item"><i-tabler [name]="track.icon" class="icon-40 text-primary m-t-16"></i-tabler><h6 class="m-0 f-s-18 f-w-600 m-b-8 m-t-24">{{track.title}}</h6><span class="f-s-14 m-b-24 d-block lh-base">{{track.text}}<span class="topics">{{track.topics}}</span></span></div>}</div>
+</div></div>}
+
+@if(section==='overview'){
+<div class="spacer values-section"><div class="container">
+ <div class="row justify-content-center"><div class="col-lg-6 col-sm-8"><span class="text-primary text-uppercase d-block text-center f-w-500">WHO IT IS FOR</span><h2 class="section-title text-center m-t-16">Made For Your Next Interview</h2></div></div>
+ <div class="row m-t-24">@for(a of audience; track a.title){<div class="col-sm-4 col-lg-4 text-center feature-item"><i-tabler [name]="a.icon" class="icon-40 text-primary m-t-16"></i-tabler><h6 class="m-0 f-s-18 f-w-600 m-b-8 m-t-24">{{a.title}}</h6><span class="f-s-14 m-b-24 d-block lh-base">{{a.text}}</span></div>}</div>
+</div></div>}
+
+@if(section==='overview'||section==='how-it-works'){
+<div class="spacer"><div class="container">
+ <div class="row justify-content-center"><div class="col-lg-6 col-sm-8"><span class="text-primary text-uppercase d-block text-center f-w-500">HOW IT WORKS</span><h2 class="section-title text-center m-t-16">Book. Interview. Feedback. Roadmap.</h2></div></div>
+ <div class="row m-t-24">@for(step of steps; track step.title){<div class="col-sm-6 col-lg-3 text-center feature-item"><i-tabler [name]="step.icon" class="icon-40 text-primary m-t-16"></i-tabler><h6 class="m-0 f-s-18 f-w-600 m-b-8 m-t-24">{{step.title}}</h6><span class="f-s-14 m-b-24 d-block lh-base">{{step.text}}</span></div>}</div>
+</div></div>}
+
+@if(section==='pricing'){
+<div class="spacer"><div class="container">
+ <div class="price-card"><span class="text-primary text-uppercase f-w-500">MOCKLAB SESSION</span>
+ <div class="price m-t-16">PKR 2,000</div><p class="f-s-16">per session, including written feedback + roadmap</p>
+ <p class="f-s-14 lh-base">Pay via JazzCash or bank transfer, then confirm your slot on WhatsApp. Choose any track — Frontend, Backend, DSA, OOP, Database or Behavioral — or combine two for your target role.</p>
+ <div class="m-t-24"><a mat-flat-button href="https://wa.me/923044756078?text=Assalamualaikum%20Haseeb%2C%20mujhe%20MockLab%20mock%20interview%20book%20karna%20hai" target="_blank" rel="noopener" class="btn-custom">Book on WhatsApp: +92 304 4756078</a></div>
+ <div class="m-t-16"><a mat-flat-button href="https://mocklab-haseeb.vercel.app" target="_blank" rel="noopener" class="btn-custom">Or book on MockLab site</a></div>
+ </div>
+</div></div>}
+
+@if(section==='faq'){
+<div class="spacer"><div class="container">
+ <div class="row justify-content-center"><div class="col-lg-6 col-sm-8"><span class="text-primary text-uppercase d-block text-center f-w-500">FAQ</span><h2 class="section-title text-center m-t-16">MockLab Questions</h2></div></div>
+ <div class="m-t-24">@for(f of faqs; track f.q){<div class="faq-item"><h6 class="f-s-16 f-w-600 m-b-8">{{f.q}}</h6><span class="f-s-14 lh-base">{{f.a}}</span></div>}</div>
+</div></div>}
+
+<div class="spacer values-section"><div class="container text-center">
+ <h2 class="section-title">Your real interview should not be your first.</h2>
+ <p class="f-s-16 m-t-16">Book a MockLab session for PKR 2,000 and walk in knowing exactly where you stand.</p>
+ <div class="m-t-24 hstack justify-content-center">
+  <a mat-flat-button href="https://wa.me/923044756078?text=Assalamualaikum%20Haseeb%2C%20mujhe%20MockLab%20mock%20interview%20book%20karna%20hai" target="_blank" rel="noopener" class="btn-custom">Book on WhatsApp</a>
+  <a mat-flat-button href="https://mocklab-haseeb.vercel.app" target="_blank" rel="noopener" class="btn-custom">Visit MockLab</a>
+ </div>
+</div></div>
+</mat-sidenav-content></mat-sidenav-container>
