@@ -7,7 +7,7 @@ import { TablerIconsModule } from 'angular-tabler-icons';
   selector: 'app-mocklab',
   imports: [MaterialModule, TablerIconsModule, RouterLink],
   templateUrl: './mocklab.component.html',
-  styleUrls: ['../theme-pages/landingpage/landingpage.component.scss', './mocklab.component.scss']
+  styleUrls: ['./mocklab.component.scss']
 })
 export class MocklabComponent implements OnInit {
   section = 'overview';
