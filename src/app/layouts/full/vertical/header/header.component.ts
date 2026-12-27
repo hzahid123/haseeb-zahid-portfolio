@@ -89,7 +89,7 @@ export class HeaderComponent implements OnInit {
 
   
    goToContact() {
-    this.scrollService.scrollTo('contact-section');
+    window.open("https://wa.me/923044756078","_blank");
   }
   goToFaq() {
   this.scrollService.scrollTo('faq-section');

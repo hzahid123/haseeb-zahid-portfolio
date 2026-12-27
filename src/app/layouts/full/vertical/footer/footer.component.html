@@ -15,8 +15,7 @@
           {{ "FOOTER.ADDRESS.LINE1" | translate }}<br />
           {{ "FOOTER.ADDRESS.LINE2" | translate }}
         </p>
-        <p class="email">{{ "FOOTER.EMAIL" | translate }}</p>
-        <p class="phone">{{ "FOOTER.PHONE" | translate }}</p>
+                <p class="phone">{{ "FOOTER.PHONE" | translate }}</p>
         <!-- Social Icons -->
         <div class="footer-social">
           <a href="https://www.linkedin.com/company/haseebzahid1/" target="_blank"
@@ -73,9 +72,7 @@
           <li [routerLink]="['/apps/aboutus']">
             {{ "FOOTER.COMPANY.ABOUT_US" | translate }}
           </li>
-          <li [routerLink]="['/apps/contactus']">
-            {{ "FOOTER.COMPANY.CONTACT" | translate }}
-          </li>
+          <li><a href="https://wa.me/923044756078" target="_blank" style="color:inherit;text-decoration:none">WhatsApp</a></li>
           <li [routerLink]="['/apps/blog/post']">
             {{ "FOOTER.COMPANY.BLOGS" | translate }}
           </li>
@@ -93,24 +90,7 @@
           <li>{{ "FOOTER.LOCATION.PAKISTAN" | translate }}</li>
         </ul>
       </div>
-
-      <!-- Subscribe -->
-      <div class="footer-section subscribe hide-on-mobile">
-        <h3>{{ "FOOTER.SUBSCRIBE.TITLE" | translate }}</h3>
-        <p>{{ "FOOTER.SUBSCRIBE.DESCRIPTION" | translate }}</p>
-        <form class="subscribe-form">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>{{
-              "FOOTER.SUBSCRIBE.EMAIL_PLACEHOLDER" | translate
-            }}</mat-label>
-            <input matInput />
-            <button matSuffix mat-icon-button type="submit">
-              <mat-icon>send</mat-icon>
-            </button>
-          </mat-form-field>
-        </form>
-      </div>
-    </div>
+</div>
 
     <!-- Copyright -->
     <div class="copyright">

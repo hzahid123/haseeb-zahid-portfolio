@@ -19,7 +19,6 @@ import { HeaderComponent } from './vertical/header/header.component';
 import { AppBreadcrumbComponent } from './shared/breadcrumb/breadcrumb.component';
 import { CustomizerComponent } from './shared/customizer/customizer.component';
 import { AppLandingpageComponent } from "../../pages/theme-pages/landingpage/landingpage.component";
-import { ContactusComponent } from 'src/app/pages/contactus/contactus.component';
 import { MatDialog } from '@angular/material/dialog';
 import { FooterComponent } from 'src/app/layouts/full/vertical/footer/footer.component';
 import { AppFaqComponent } from "../../pages/theme-pages/faq/faq.component";
@@ -58,7 +57,6 @@ interface aboutus {
     // AppBreadcrumbComponent,
     CustomizerComponent,
     // AppLandingpageComponent
-    ContactusComponent,
     FooterComponent,
     AppFaqComponent,
     GeographiesComponent
@@ -193,26 +191,8 @@ private checkCurrentRoute() {
     this.htmlElement.classList.add(options.activeTheme);
   }
 
-openContactUsdia() {
-  this.dialog.open(ContactusComponent, {
-    width: '800px',
-    maxWidth: '95vw', // More edge space on mobile
-    height: 'auto', // Let content determine height
-    maxHeight: '85vh', // Better mobile viewport usage
-    panelClass: 'contact-us-dialog',
-    backdropClass: 'contact-us-backdrop',
-    autoFocus: false,
-    disableClose: false
-  });
-}
+openWhatsApp(){ window.open("https://wa.me/923044756078","_blank"); }
 
-// this below is for automatically scrolling to contact us 
-// openContactUs() {
-//   const element = document.getElementById('contact-section');
-//   if (element) {
-//     element.scrollIntoView({ behavior: 'smooth' });
-//   }
-// }
 
 
 

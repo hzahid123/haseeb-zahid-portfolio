@@ -2,9 +2,9 @@
 
 Live: https://haseeb-zahid-portfolio.vercel.app
 
-Design/code: literal copy of the DryRun portfolio codebase (github.com/Atta-ul-mohamin/dry-run-portfolio — Angular 19 video-banner hero, services cards, projects/demos grid, testimonials/proof, features, dual slider), copied with the owner's explicit approval after a security inspection (no postinstall scripts, standard Angular dependencies, no eval/child_process/exfiltration in app code; EmailJS contact keys removed, contact form now opens WhatsApp).
+Design: Angular 19 portfolio (video-banner hero, services cards, projects grid, proof, features, dual slider), rebranded for Haseeb Zahid. Contact is WhatsApp only — no contact form, no subscribe form.
 
-Rebranded to **Haseeb Zahid personal services** — no agency, no DryRun selling name. Primary color: professional metallic blue (#0B4F8C / #1466B8 / #2E8BC0 with sheen gradient).
+Rebranded to **Haseeb Zahid personal services** — no agency. Primary color: professional metallic blue (#0B4F8C / #1466B8 / #2E8BC0 with sheen gradient).
 
 Services: e-commerce store + admin, ASP.NET Core / Angular / React / Next.js business web apps & APIs, WordPress rescue/migration, Daraz seller support, monthly care, and MockLab mock interviews (PKR 2,000/session, dedicated pages at /mock-lab, /mock-lab/tracks, /mock-lab/how-it-works, /mock-lab/pricing, /mock-lab/faq; external site https://mocklab-haseeb.vercel.app).
 

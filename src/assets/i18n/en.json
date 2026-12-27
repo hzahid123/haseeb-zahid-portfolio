@@ -12,7 +12,7 @@
   "SERVICES": {
     "TITLE": "Services",
     "WEB_DEV": "Business Web Apps & APIs",
-    "MOBILE_DEV": "Mock Interviews",
+    "MOBILE_DEV": "Website Development",
     "UI_UX": "WordPress Rescue / Migration",
     "ECOMMERCE": "E-commerce Store + Admin",
     "CUSTOM_SOFTWARE": "Custom Software (ASP.NET Core)",
@@ -30,37 +30,8 @@
     "GEOGRAPHIES": "Geographies"
   },
   "CONTACT": {
-    "CONTACT_US": "Contact Us",
-    "LETS_TALK": "Let's Talk",
-    "HAVE_PROJECT": "Have A Project To Discuss?",
-    "WE_ARE_READY": "I Am Ready",
-    "COMMITMENT": "I am committed to understanding your requirements and crafting a tailored solution that aligns with your goals.",
-    "CONNECTION_DETAILS": "Enter your details and I will personally reach out to find a time to connect with you.",
-    "NAME": "Name",
-    "NAME_PLACEHOLDER": "",
-    "COMPANY": "Company",
-    "COMPANY_PLACEHOLDER": "",
-    "EMAIL": "Email",
-    "EMAIL_PLACEHOLDER": "",
-    "REGION": "Region",
-    "PHONE": "Phone No",
-    "PHONE_PLACEHOLDER": "",
-    "BUDGET": "Budget",
-    "SERVICES_NEEDED": "Services you're looking for*",
-    "PROJECT_DETAILS": "Project Details",
-    "SEND": "Send",
-    "SUCCESS_MESSAGE": "Thank you! Your message has been sent.",
-    "ERROR_MESSAGE": "Oops! Something went wrong. Please try later."
-  },
-  "SERVICES_contactform": {
-    "REMOTE_IT": "Remote IT Resources",
-    "CUSTOM_SOFTWARE": "Custom Software Development",
-    "WEB_DEV": "Web Development",
-    "MOBILE_APP": "Mobile App Development",
-    "AR_VR": "AR/VR",
-    "GAMING": "Gaming",
-    "CYBER_SECURITY": "Cyber Security",
-    "OTHER": "Other IT Services"
+    "CONTACT_US": "WhatsApp",
+    "LETS_TALK": "Let's Talk on WhatsApp"
   },
   "FAQ": {
     "TITLE": "Frequently asked questions",
@@ -68,7 +39,7 @@
     "QUESTIONS": {
       "Q1": {
         "TITLE": "What services does Haseeb Zahid offer?",
-        "CONTENT": "E-commerce store + admin builds and rebuilds, ASP.NET Core / Angular / React / Next.js business web apps and APIs, WordPress rescue and migration, Daraz seller support, monthly care, and mock interviews (PKR 2,000/session). You deal directly with me — no agency, no middleman."
+        "CONTENT": "I am a website builder and software developer: e-commerce store + admin builds and rebuilds, ASP.NET Core / Angular / React / Next.js business web apps and APIs, WordPress rescue and migration, Daraz seller support and monthly care. You deal directly with me — no agency, no middleman. Contact is WhatsApp only."
       },
       "Q2": {
         "TITLE": "How do you work?",
@@ -115,16 +86,11 @@
       "KSA": "Remote — Saudi Arabia",
       "PAKISTAN": "Pakistan"
     },
-    "SUBSCRIBE": {
-      "TITLE": "Subscribe",
-      "DESCRIPTION": "Get exclusive insights, curated resources and expert guidance.",
-      "EMAIL_PLACEHOLDER": "Enter your email"
-    },
     "COPYRIGHT": "Haseeb Zahid | All Rights Reserved"
   },
   "SERVICES_footer": {
     "WEB_DEV": "Business Web Apps",
-    "MOBILE_APP": "Mock Interviews",
+    "MOBILE_APP": "Website Development",
     "CUSTOM_SOFTWARE": "Custom Software",
     "UI_UX": "WordPress Rescue",
     "ECOMMERCE": "E-commerce Store + Admin",
@@ -136,18 +102,18 @@
       "TITLE_PART1": "Haseeb Zahid —",
       "TITLE_PART2": "ASP.NET Core, Angular, React & Next.js",
       "TITLE_PART3": "Software Engineer",
-      "DESCRIPTION": "At {{company}}, I build e-commerce stores with admin, business web apps and APIs — preview first, daily reports, no agency, no middleman. BSCS, UET Lahore.",
+      "DESCRIPTION": "I am a website builder and software developer. At {{company}}, I build e-commerce stores with admin, business web apps and APIs — preview first, daily reports, no agency, no middleman. BSCS, UET Lahore.",
       "BUTTON": "Get In Touch"
     },
     "TRUSTED_BY": "Live proof",
-    "COMPANIES": "Bloom Baby store, AI Signal, MockLab & more",
+    "COMPANIES": "Bloom Baby store, AI Signal & more",
     "SECTION_TITLE": "MY SERVICES — Haseeb Zahid, personal services",
     "SERVICES": "Services",
     "SERVICESpara": "Heavy, end-to-end services: storefront + admin + database + COD/shipping + discounts + reviews + order tracking + WhatsApp notifications + SEO + deploy + training.",
     "VIEW_MORE_SERVICES": "View More Services",
     "VIEW_LESS_SERVICES": "View Less Services",
     "DEMOS_BLOGS": "Projects & Live Proof",
-    "DEMOS_BLOGSpara": "Real work you can open today: Bloom Baby, AI Signal, MockLab, Noor-ul-Quran Academy and ShopNow.",
+    "DEMOS_BLOGSpara": "Real work you can open today: Bloom Baby, AI Signal, Noor-ul-Quran Academy and ShopNow.",
     "VIEW_MORE_DEMOS": "View More Demos",
     "VIEW_LESS_DEMOS": "View Less Demos",
     "VIEW_MORE_feature": "View More Feature",
@@ -160,7 +126,7 @@
     "FEATURES_TITLE": "What you get when you hire me directly",
     "DEMOS": {
       "WEBSITE_DEV": "Business Web Apps & APIs",
-      "MOBILE_DEV": "Mock Interviews — PKR 2,000",
+      "MOBILE_DEV": "Website Development",
       "UI_UX": "WordPress Rescue / Migration",
       "ECOMMERCE": "E-commerce Store + Admin",
       "CUSTOM_SOFTWARE": "Custom Software Development",
@@ -168,7 +134,7 @@
     },
     "APP_DEMOS": {
       "WEB_APPS": "Bloom Baby — Live Store",
-      "MOBILE_APPS": "MockLab — Mock Interviews",
+      "MOBILE_APPS": "Website Projects",
       "AI": "AI Signal — AI News",
       "PATIENT_MONITORING": "Noor-ul-Quran Academy",
       "WEB_DEV": "ShopNow / ShopNowAngular",
@@ -176,17 +142,17 @@
     },
     "TESTIMONIALS": {
       "MOBILE_APP_DEV": "bloombaby.space — live store + admin",
-      "DOTNET_ANGULAR": "mocklab-haseeb.vercel.app",
+      "DOTNET_ANGULAR": "ai-signal-public.pages.dev",
       "AI_INTEGRATION": "ai-signal-public.pages.dev",
       "TESTIMONIAL_1": "Bloom Baby runs live on a Next.js storefront + admin I built: COD checkout, shipping rules, coupons, moderated reviews, WhatsApp order alerts and SEO redirects.",
-      "TESTIMONIAL_2": "MockLab: mock interviews for Frontend, Backend, DSA, OOP, Database and Behavioral tracks — PKR 2,000/session with written feedback and a roadmap.",
+      "TESTIMONIAL_2": "AI Signal and other live projects — built, deployed and verified.",
       "TESTIMONIAL_3": "AI Signal: Astro AI/tech news site with a private admin for manual writing and automated publishing pipeline."
     },
     "FEATURES": {
       "CUSTOM_PORTALS": "Storefront + Admin",
       "CUSTOM_PORTALS_DESC": "Complete e-commerce: products, orders, customers, coupons, reviews, settings.",
-      "MOBILE_APP_DEV": "Mock Interviews",
-      "MOBILE_APP_DEV_DESC": "Real interview practice with written feedback and a study roadmap.",
+      "MOBILE_APP_DEV": "SEO & Deploy",
+      "MOBILE_APP_DEV_DESC": "SEO setup, redirects, sitemap and production deployment.",
       "AI_INTEGRATION": "Preview First",
       "AI_INTEGRATION_DESC": "You approve a working preview before anything goes live.",
       "REUSABLE_BOILERPLATES": "Reusable Boilerplates",

@@ -81,7 +81,7 @@ initialFeatureCount = 4;
 
   }
      goToContact() {
-    this.scrollService.scrollTo('contact-section');
+    window.open("https://wa.me/923044756078","_blank");
   }
 
 forceVideoPlay() {
@@ -234,12 +234,6 @@ toggleFeatures() {
   }
 
   demos: demos[] = [
-     {
-      id: 1,
-      imgSrc: '/assets/images/services/app.jpg',
-      nameKey: 'MOBILE_DEV',
-      link: '/mock-lab',
-    },
     {
       id: 2,
       imgSrc: '/assets/images/services/websites.jpg',
@@ -281,12 +275,6 @@ toggleFeatures() {
       link: 'https://bloombaby.space',
     },
     {
-      id: 2,
-      imgSrc: '/assets/images/projects/mocklab.jpg',
-      nameKey: 'MOBILE_APPS',
-      link: '/mock-lab',
-    },
-    {
       id: 3,
       imgSrc: '/assets/images/projects/bloom-shop.jpg',
       nameKey: 'AI',
@@ -308,7 +296,7 @@ toggleFeatures() {
       id: 6,
       imgSrc: '/assets/images/blog/cross.png',
       nameKey: 'WEB_DEV_2',
-      link: '/mock-lab/pricing',
+      link: '/apps/portfolios/list',
     },
   ];
 
@@ -319,13 +307,6 @@ toggleFeatures() {
       name: 'Bloom Baby',
       subtextKey: 'MOBILE_APP_DEV',
       messageKey: 'TESTIMONIAL_1'
-    },
-    {
-      id: 2,
-      imgSrc: '/assets/images/projects/mocklab.jpg',
-      name: 'MockLab',
-      subtextKey: 'DOTNET_ANGULAR',
-      messageKey: 'TESTIMONIAL_2'
     },
     {
       id: 3,
@@ -342,12 +323,6 @@ features: features[] = [
     icon: 'layout-dashboard',
     titleKey: 'CUSTOM_PORTALS',
     subtextKey: 'CUSTOM_PORTALS_DESC'
-  },
-  {
-    id: 2,
-    icon: 'device-mobile',
-    titleKey: 'MOBILE_APP_DEV',
-    subtextKey: 'MOBILE_APP_DEV_DESC'
   },
   {
     id: 3,
