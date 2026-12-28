@@ -34,7 +34,7 @@ export class GeographiesComponent implements OnInit, AfterViewInit {
   
   isRTL = false;
   service = {
-    imgoverview: '/assets/images/geographies/remote-dev.svg',
+    imgoverview: '/assets/images/geographies/kk.webp',
     content: {
       paragraphs: [
         'Lahore, Pakistan',
