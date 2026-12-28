@@ -6,8 +6,8 @@ import { Component } from '@angular/core';
   template: `
     <a href="/" class="logo-container" dir="ltr">
       <span class="logo-text">
-        <span class="logo-initial">D</span>
-        <span class="logo-full">ryRun</span>
+        <span class="logo-initial">H</span>
+        <span class="logo-full">aseeb&nbsp;Zahid</span>
       </span>
     </a>
   `,
@@ -27,13 +27,14 @@ import { Component } from '@angular/core';
       display: flex;
       align-items: center;
       font-family: 'Segoe UI', sans-serif;
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 700;
       color: #0b4f8c;
+      white-space: nowrap;
     }
 
     .logo-initial {
-      background-color: #0b4f8c;
+      background: linear-gradient(135deg, #073763 0%, #0b4f8c 35%, #2e8bc0 65%, #7fb3e0 100%);
       color: white;
       padding: 4px 10px;
       border-radius: 8px;

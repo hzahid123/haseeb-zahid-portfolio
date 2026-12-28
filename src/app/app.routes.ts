@@ -45,6 +45,11 @@ export const routes: Routes = [
           ),
       })),
       {
+        path: 'contact',
+        redirectTo: '/apps/contactus',
+        pathMatch: 'full',
+      },
+      {
         path: 'landingpage',
         loadChildren: () =>
           import('./pages/theme-pages/landingpage/landingpage.routes').then(
