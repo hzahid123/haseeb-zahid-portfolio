@@ -1,17 +1,28 @@
-# Haseeb Zahid — Portfolio & Personal Services
+# Haseeb Zahid — Portfolio
+
+Personal portfolio of **Haseeb Zahid**, website builder & software developer (Lahore, Pakistan).
+Built with **Next.js 15 + TypeScript**, metallic blue theme, 3D tilt cards and gradient orbs.
 
 Live: https://haseeb-zahid-portfolio.vercel.app
 
-Design: Angular 19 portfolio (video-banner hero, services cards, projects grid, proof, features, dual slider), rebranded for Haseeb Zahid. Contact is WhatsApp only — no contact form, no subscribe form.
+## Admin panel
 
-Rebranded to **Haseeb Zahid personal services** — no agency. Primary color: professional metallic blue (#0B4F8C / #1466B8 / #2E8BC0 with sheen gradient).
+Go to `/admin` and log in with the admin password to manually manage:
 
-Services: e-commerce store + admin, ASP.NET Core / Angular / React / Next.js business web apps & APIs, WordPress rescue/migration, Daraz seller support, monthly care, and MockLab mock interviews (PKR 2,000/session, dedicated pages at /mock-lab, /mock-lab/tracks, /mock-lab/how-it-works, /mock-lab/pricing, /mock-lab/faq; external site https://mocklab-haseeb.vercel.app).
+1. **Services** — add, edit, delete
+2. **Portfolio projects** — add, edit, delete
+3. **Blog posts** — write, publish/unpublish, delete
 
-Packages: Launch Store / Growth Store / Custom App / Mock Interview — 40/40/20, preview first, daily done/remaining reports.
+Changes save to Vercel Blob storage and appear on the live site immediately.
 
-Proof: Bloom Baby (bloombaby.space), AI Signal, MockLab, Noor-ul-Quran Academy, ShopNow.
+## Environment variables
 
-Contact: WhatsApp +92 304 4756078, haseebzahid908@gmail.com, LinkedIn linkedin.com/in/haseeb-zahid-dev
+- `ADMIN_PASSWORD` — password for `/admin`
+- `BLOB_READ_WRITE_TOKEN` — Vercel Blob store token (content storage)
 
-Note: source assets were ~180MB; unreferenced template assets were pruned and large referenced images compressed (design/components unchanged) so the repo/deploy stays usable.
+## Develop
+
+```bash
+npm install
+npm run dev
+```
