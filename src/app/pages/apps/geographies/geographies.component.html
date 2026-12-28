@@ -68,58 +68,6 @@
         </div>
       </mat-card-content>
 
-      <mat-card-content style="margin-top: 100px;">
-        <!-- Leadership Section -->
-        <div class="leadership-section">
-          <h1 class="section-heading textdesign text-primary">
-            <span>{{ 'LEADERSHIP.OUR' | translate }}</span>
-            {{ 'LEADERSHIP.TITLE' | translate }}
-          </h1>
-
-          <div class="leadership-container">
-            <!-- Desktop Grid View -->
-            <div class="leadership-grid desktop-only">
-              @for(leader of leaders; track $index) {
-              <mat-card class="leader-card">
-                <div class="leader-image-container">
-                  <img [src]="leader.img" [alt]="leader.name | translate" class="leader-image" />
-                  <a [href]="leader.linkedin" target="_blank" class="linkedin-icon">
-                    <i-tabler name="brand-linkedin" class="tabler-icon"></i-tabler>
-                  </a>
-                </div>
-                <mat-card-content>
-                  <h3 class="text-primary">{{ leader.name | translate }}</h3>
-                  <p class="leader-title ">{{ leader.title | translate }}</p>
-                </mat-card-content>
-              </mat-card>
-              }
-            </div>
-
-            <!-- Mobile Swiper -->
-            <div class="swiper leadershipSwiper mobile-only">
-              <div class="swiper-wrapper">
-                @for(leader of leaders; track $index) {
-                <div class="swiper-slide">
-                  <mat-card class="leader-card">
-                    <div class="leader-image-container">
-                      <img [src]="leader.img" [alt]="leader.name | translate" class="leader-image text-primary" />
-                      <a [href]="leader.linkedin" target="_blank" class="linkedin-icon">
-                        <i-tabler name="brand-linkedin" class="tabler-icon"></i-tabler>
-                      </a>
-                    </div>
-                    <mat-card-content>
-                      <h3>{{ leader.name | translate }}</h3>
-                      <p class="leader-title">{{ leader.title | translate }}</p>
-                    </mat-card-content>
-                  </mat-card>
-                </div>
-                }
-              </div>
-              <div class="swiper-pagination"></div>
-            </div>
-          </div>
-        </div>
-      </mat-card-content>
     </div>
   </div>
 </div>
