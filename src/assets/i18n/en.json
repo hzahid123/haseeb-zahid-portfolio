@@ -35,7 +35,7 @@
   },
   "FAQ": {
     "TITLE": "Frequently asked questions",
-    "SUBTITLE": "Get to know more about ready-to-use our products",
+    "SUBTITLE": "Straight answers before you message me on WhatsApp",
     "QUESTIONS": {
       "Q1": {
         "TITLE": "What services does Haseeb Zahid offer?",
@@ -119,8 +119,8 @@
     "VIEW_MORE_feature": "View More Feature",
     "VIEW_LESS_feature": "View Less Feature",
     "LIVE_PREVIEW": "Live preview",
-    "DEMO_SLIDER": "   Our Tech Stack",
-    "DEMO_SLIDERdis": "  Equipped with the latest tools, our teams deliver impactful solutions designed to grow your business",
+    "DEMO_SLIDER": "My Tech Stack",
+    "DEMO_SLIDERdis": "Proven tools I use to build fast, maintainable stores and business web apps",
     "TESTIMONIALS_TITLE": "Proof, not promises — live work",
     "FEATURES_SUBTITLE": "ALMOST COVERED EVERYTHING",
     "FEATURES_TITLE": "What you get when you hire me directly",
@@ -158,23 +158,23 @@
       "REUSABLE_BOILERPLATES": "Reusable Boilerplates",
       "REUSABLE_BOILERPLATES_DESC": "Prebuilt Angular/.NET solutions for faster development cycles.",
       "SECURE_ARCHITECTURE": "Secure Architecture",
-      "SECURE_ARCHITECTURE_DESC": "We follow best practices to build secure APIs and data handling layers.",
+      "SECURE_ARCHITECTURE_DESC": "I follow best practices to build secure APIs and data handling layers.",
       "DATA_ANALYTICS": "Data Analytics",
       "DATA_ANALYTICS_DESC": "Track KPIs with real-time dashboards powered by your data.",
       "MULTILINGUAL_SUPPORT": "Multilingual Support",
-      "MULTILINGUAL_SUPPORT_DESC": "We provide i18n-ready apps with RTL and Arabic localization.",
+      "MULTILINGUAL_SUPPORT_DESC": "I provide i18n-ready apps with RTL and Arabic localization.",
       "EASY_MAINTENANCE": "Easy Maintenance",
-      "EASY_MAINTENANCE_DESC": "Our solutions are clean-coded and easy to maintain or scale.",
+      "EASY_MAINTENANCE_DESC": "My code is clean-coded and easy to maintain or scale.",
       "API_DEVELOPMENT": "API Development",
-      "API_DEVELOPMENT_DESC": "We build scalable RESTful and GraphQL APIs for any platform.",
+      "API_DEVELOPMENT_DESC": "I build scalable RESTful and GraphQL APIs for any platform.",
       "PAYMENT_INTEGRATION": "COD & Payments",
       "PAYMENT_INTEGRATION_DESC": "Cash on delivery, shipping rules, discounts and local payment guidance.",
       "ONGOING_SUPPORT": "Ongoing Support",
-      "ONGOING_SUPPORT_DESC": "We provide long-term support and updates post-deployment.",
+      "ONGOING_SUPPORT_DESC": "I provide long-term support and updates post-deployment.",
       "DEVELOPER_DOCS": "Developer Docs",
       "DEVELOPER_DOCS_DESC": "Clean developer documentation for easier onboarding and use.",
       "PROJECT_SCHEDULING": "Project Scheduling",
-      "PROJECT_SCHEDULING_DESC": "We stick to realistic timelines and communicate at every phase.",
+      "PROJECT_SCHEDULING_DESC": "I stick to realistic timelines and communicate at every phase.",
       "CLIENT_COMMUNICATION": "Direct Communication",
       "CLIENT_COMMUNICATION_DESC": "You talk to me directly on WhatsApp — daily done/remaining reports."
     }
@@ -193,20 +193,9 @@
       "ADDRESS": "Lahore, Pakistan — working remotely worldwide"
     }
   },
-  "LEADERSHIP": {
-    "OUR": "Our",
-    "TITLE": "Leadership",
-    "ATTA_NAME": "Atta Ul Mohamin",
-    "HASSAN_NAME": "Hassan Nissar",
-    "HASEEB_NAME": "Haseeb Zahid",
-    "ALEENA_NAME": "Aleena Ahmed",
-    "CEO_TITLE": "Founder, CEO",
-    "COFOUNDER": " Co-Founder",
-    "HR_TITLE": "HR Director"
-  },
   "PORTFOLIO": {
-    "TITLE": "Our Portfolio",
-    "SUBTITLE": "Showcase of our innovative projects and technical achievements",
+    "TITLE": "Selected Work",
+    "SUBTITLE": "Live projects, real proof — built and deployed by me",
     "ECOMMERCE_WEB": "E-Commerce Web Application",
     "FINTECH_MOBILE": "Fintech Mobile Application",
     "AI_DESKTOP": "AI-Powered Desktop Application",
