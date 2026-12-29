@@ -60,7 +60,6 @@ export default async function Home() {
               <div className="frame"><img src="/haseeb.jpg" alt="Haseeb Zahid" /></div>
               <div className="chip-float chip-a"><span className="pulse-dot" /> Available for projects</div>
               <div className="chip-float chip-b"><GraduationCap size={20} /> BSCS · UET Lahore</div>
-              <div className="chip-float chip-c"><ShoppingBag size={20} /> Live store taking orders</div>
             </div>
           </Reveal>
         </div>
