@@ -52,7 +52,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
 .hero-photo .frame{width:min(380px,80vw);aspect-ratio:4/5;border-radius:28px;background:var(--metal);padding:10px;box-shadow:var(--shadow);transform:perspective(1000px) rotateY(-8deg) rotateX(3deg)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:20px}
 .chip-float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-weight:800;color:var(--blue-900);box-shadow:var(--shadow);animation:float 7s ease-in-out infinite}
-.chip-a{left:-46px;top:34px}.chip-b{right:-30px;bottom:44px;animation-delay:-3s}
+.chip-a{left:8px;top:34px}.chip-b{right:8px;bottom:44px;animation-delay:-3s}
 
 /* cards / 3d tilt */
 .grid{display:grid;gap:26px}
