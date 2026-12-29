@@ -14,7 +14,9 @@ export const metadata: Metadata = {
     title: "Haseeb Zahid — Website Builder & Software Developer",
     description: "Complete stores and business web apps. Preview first, direct with me.",
     type: "website",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Haseeb Zahid — Website Builder & Software Developer" }],
   },
+  twitter: { card: "summary_large_image", images: ["/og-image.jpg"] },
   icons: { icon: "/icon.svg" },
 };
 
