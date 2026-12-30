@@ -3,17 +3,17 @@ import { getContent } from "@/lib/store";
 import Tilt from "@/components/Tilt";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Blog — Haseeb Zahid" };
+export async function generateMetadata() { const { site } = await getContent(); return { title: site.blogSection.pageTitle }; }
 
 export default async function BlogPage() {
-  const { posts } = await getContent();
+  const { posts, site } = await getContent();
   const published = posts.filter((p) => p.published);
   return (
     <section style={{ paddingTop: 160 }}>
       <div className="wrap">
         <div className="sec-head center">
-          <span className="eyebrow">My Blog</span>
-          <h2>Notes on building <span className="grad-text">websites that sell</span></h2>
+          <span className="eyebrow">{site.blogSection.eyebrow}</span>
+          <h2>{site.blogSection.title} <span className="grad-text">{site.blogSection.highlight}</span></h2>
         </div>
         <div className="grid grid-3">
           {published.map((p) => (

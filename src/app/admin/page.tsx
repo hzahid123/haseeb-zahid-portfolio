@@ -15,7 +15,7 @@ export default async function AdminPage() {
         <span className="eyebrow">Admin Panel</span>
         <h1 style={{ fontSize: 36, marginBottom: 8 }}>Manage Your Website</h1>
         <p style={{ color: "var(--muted)", marginBottom: 30 }}>
-          Edit your <b>services</b>, <b>portfolio projects</b> and <b>blog posts</b> below, then press Save.
+          Everything on your website is editable here — hero, about, skills, pricing, contact, MockLab, Learning, header, footer, services, portfolio and blog. Edit below, then press Save.
           Changes appear on the live website immediately.
         </p>
         <AdminEditor initial={content} />

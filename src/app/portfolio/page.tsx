@@ -3,17 +3,21 @@ import { ProjectCard } from "@/components/Cards";
 import Reveal from "@/components/Reveal";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Portfolio — Haseeb Zahid", description: "Live projects by Haseeb Zahid: e-commerce store, AI news site, MockLab and more." };
+export async function generateMetadata() {
+  const { site } = await getContent();
+  return { title: site.portfolioSection.pageTitle, description: site.portfolioSection.pageDescription };
+}
 
 export default async function PortfolioPage() {
-  const { projects } = await getContent();
+  const { projects, site } = await getContent();
+  const h = site.portfolioSection;
   return (
     <section style={{ paddingTop: 160 }}>
       <div className="wrap">
         <div className="sec-head center">
-          <span className="eyebrow">Recent Work</span>
-          <h2>My <span className="grad-text">Portfolio</span></h2>
-          <p>Real projects, live on the internet — click and see them working.</p>
+          <span className="eyebrow">{h.eyebrow}</span>
+          <h2>{h.title} <span className="grad-text">{h.highlight}</span></h2>
+          <p>{h.intro}</p>
         </div>
         <div className="grid grid-3">
           {projects.map((p, i) => (

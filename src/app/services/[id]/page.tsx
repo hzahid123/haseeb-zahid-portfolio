@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getContent } from "@/lib/store";
+import { getContent, whatsappLink } from "@/lib/store";
 import { ServiceCard } from "@/components/Cards";
 
 export const dynamic = "force-dynamic";
 
 export default async function ServiceDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { services } = await getContent();
+  const { services, site } = await getContent();
   const s = services.find((x) => x.id === id);
   if (!s) notFound();
   const others = services.filter((x) => x.id !== id).slice(0, 3);
@@ -27,7 +27,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ id: 
         </ul>
         {s.priceNote && <p className="price-note">{s.priceNote}</p>}
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 26 }}>
-          <a className="btn" href={`https://wa.me/923044756078?text=${encodeURIComponent(`Hi Haseeb, I am interested in: ${s.title}`)}`} target="_blank" rel="noopener noreferrer">
+          <a className="btn" href={whatsappLink(site, `Hi Haseeb, I am interested in: ${s.title}`)} target="_blank" rel="noopener noreferrer">
             Ask on WhatsApp
           </a>
           <Link className="btn btn-ghost" href="/services">← All Services</Link>

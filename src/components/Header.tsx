@@ -1,19 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import type { SiteSettings } from "@/lib/content";
 
-const links = [
-  ["Home", "/#home"],
-  ["About", "/#about"],
-  ["Services", "/services"],
-  ["Portfolio", "/portfolio"],
-  ["Blog", "/blog"],
-  ["Learning", "/learning"],
-  ["MockLab", "/mock-lab"],
-  ["Contact", "/#contact"],
-] as const;
-
-export default function Header() {
+export default function Header({ site }: { site: SiteSettings }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -22,21 +12,20 @@ export default function Header() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  const h = site.header;
   return (
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
       <div className="wrap header-in">
-        <Link href="/" className="logo" aria-label="Haseeb Zahid home">
-          <span className="logo-badge">H</span>
-          <span>aseeb&nbsp;Zahid</span>
+        <Link href="/" className="logo" aria-label={`${site.hero.name} home`}>
+          <span className="logo-badge">{h.logoBadge}</span>
+          <span>{h.logoText.replace(/ /g, "\u00a0")}</span>
         </Link>
         <nav className={`nav ${open ? "open" : ""}`} aria-label="Main">
-          {links.map(([label, href]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)}>
-              {label}
-            </Link>
+          {h.nav.map((l) => (
+            <Link key={l.href + l.label} href={l.href} onClick={() => setOpen(false)}>{l.label}</Link>
           ))}
-          <a className="btn btn-small" href="https://wa.me/923044756078" target="_blank" rel="noopener noreferrer">
-            WhatsApp
+          <a className="btn btn-small" href={site.contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+            {h.whatsappLabel}
           </a>
         </nav>
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>

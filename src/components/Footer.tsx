@@ -1,33 +1,32 @@
 import Link from "next/link";
+import type { SiteSettings } from "@/lib/content";
 
-export default function Footer() {
+export default function Footer({ site }: { site: SiteSettings }) {
+  const f = site.footer;
+  const c = site.contact;
   return (
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
           <Link href="/" className="logo">
-            <span className="logo-badge">H</span>
-            <span>aseeb&nbsp;Zahid</span>
+            <span className="logo-badge">{f.logoBadge}</span>
+            <span>{f.logoText.replace(/ /g, "\u00a0")}</span>
           </Link>
-          <p>Website builder &amp; software developer. I build complete stores and business web apps — preview first, direct with me.</p>
+          <p>{f.description}</p>
         </div>
         <div>
-          <h4>Quick Links</h4>
-          <Link href="/#about">About</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/portfolio">Portfolio</Link>
-          <Link href="/blog">Blog</Link>
-          <Link href="/mock-lab">MockLab</Link>
+          <h4>{f.quickLinksHeading}</h4>
+          {f.quickLinks.map((l) => <Link key={l.href + l.label} href={l.href}>{l.label}</Link>)}
         </div>
         <div>
-          <h4>Contact</h4>
-          <a href="https://wa.me/923044756078" target="_blank" rel="noopener noreferrer">WhatsApp: +92 304 4756078</a>
-          <a href="mailto:haseebzahid908@gmail.com">haseebzahid908@gmail.com</a>
-          <a href="https://www.linkedin.com/in/haseeb-zahid-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/hzahid123" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <h4>{f.contactHeading}</h4>
+          <a href={c.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp: {c.whatsappDisplay}</a>
+          <a href={`mailto:${c.email}`}>{c.email}</a>
+          <a href={c.linkedinUrl} target="_blank" rel="noopener noreferrer">{c.linkedinLabel}</a>
+          <a href={c.githubUrl} target="_blank" rel="noopener noreferrer">{c.githubLabel}</a>
         </div>
       </div>
-      <div className="wrap footer-bottom">© {new Date().getFullYear()} Haseeb Zahid. All rights reserved.</div>
+      <div className="wrap footer-bottom">{f.copyright.replace("{year}", String(new Date().getFullYear()))}</div>
     </footer>
   );
 }

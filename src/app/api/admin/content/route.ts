@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { isAdmin } from "@/lib/auth";
-import { getContent, saveContent } from "@/lib/store";
+import { getContent, normalizeContent, saveContent } from "@/lib/store";
 import type { SiteContent } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -18,13 +18,13 @@ export async function PUT(req: Request) {
     return NextResponse.json({ error: "Invalid content." }, { status: 400 });
   }
   try {
-    await saveContent(body);
+    await saveContent(normalizeContent(body));
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : "Save failed." }, { status: 500 });
   }
-  revalidatePath("/");
-  revalidatePath("/blog");
-  revalidatePath("/services");
-  revalidatePath("/portfolio");
+  for (const path of ["/", "/blog", "/services", "/portfolio", "/mock-lab", "/learning"]) revalidatePath(path);
+  revalidatePath("/services/[id]", "page");
+  revalidatePath("/portfolio/[id]", "page");
+  revalidatePath("/blog/[slug]", "page");
   return NextResponse.json({ ok: true });
 }

@@ -3,17 +3,21 @@ import { ServiceCard } from "@/components/Cards";
 import Reveal from "@/components/Reveal";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Services — Haseeb Zahid", description: "E-commerce stores with admin panels, business web apps and APIs, WordPress rescue, Daraz support and monthly care." };
+export async function generateMetadata() {
+  const { site } = await getContent();
+  return { title: site.servicesSection.pageTitle, description: site.servicesSection.pageDescription };
+}
 
 export default async function ServicesPage() {
-  const { services } = await getContent();
+  const { services, site } = await getContent();
+  const h = site.servicesSection;
   return (
     <section style={{ paddingTop: 160 }}>
       <div className="wrap">
         <div className="sec-head center">
-          <span className="eyebrow">My Services</span>
-          <h2>What I can build <span className="grad-text">for you</span></h2>
-          <p>Complete solutions, not half-finished pages — from the first preview to launch and support.</p>
+          <span className="eyebrow">{h.eyebrow}</span>
+          <h2>{h.title} <span className="grad-text">{h.highlight}</span></h2>
+          <p>{h.intro}</p>
         </div>
         <div className="grid grid-3">
           {services.map((s, i) => (
